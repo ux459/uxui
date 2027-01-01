@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 450" width="338" height="450" role="img" aria-label="UXUI vector illustration">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="hsl(350 78% 74%)"/><stop offset="1" stop-color="hsl(15 62% 44%)"/></linearGradient></defs>
+<rect width="338" height="450" fill="url(#g)"/><circle cx="230" cy="126" r="68" fill="hsl(180 70% 82%)" opacity="0.85"/><path d="M0 450 L186 279 L338 450 Z" fill="hsl(15 62% 44%)" opacity="0.55"/><circle cx="169" cy="252" r="24" fill="hsl(15 62% 44%)"/><path d="M169 270 L128 450 L210 450 Z" fill="hsl(15 62% 44%)"/><text x="27" y="405" font-family="ui-sans-serif,system-ui,sans-serif" font-size="25" fill="#fff" opacity="0.95" letter-spacing="0.04em">tz1</text>
+</svg>

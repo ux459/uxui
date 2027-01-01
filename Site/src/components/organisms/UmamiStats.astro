@@ -1,0 +1,80 @@
+---
+import MetaIcon from "@components/atoms/display/MetaIcon.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import Icon from "@iconify/svelte";
+import { resolveUmamiOptions, umamiConfig } from "@/config";
+
+interface Props {
+	variant?: "profile" | "meta";
+	path?: string;
+	class?: string;
+	style?: string;
+}
+
+const { variant = "meta", path, class: className, style } = Astro.props;
+const enabled = Boolean(resolveUmamiOptions(umamiConfig)?.shareUrl);
+const pageViewsLabel = i18n(I18nKey.profileStatsPageViews);
+const visitsLabel = i18n(I18nKey.profileStatsVisits);
+const rootClass = [
+	"uxui-umami-stats",
+	`uxui-umami-stats--${variant}`,
+	className,
+]
+	.filter(Boolean)
+	.join(" ");
+---
+
+{enabled && (
+	<div
+		class={rootClass}
+		style={style}
+		data-uxui-umami
+		data-umami-path={path}
+	>
+		{variant === "profile" ? (
+			<>
+				<hr aria-hidden="true" />
+				<div>
+					<Icon icon="material-symbols:visibility-outline-rounded" aria-hidden="true" />
+					<span
+						data-uxui-umami-display
+						aria-live="polite"
+						aria-atomic="true"
+						aria-busy="true"
+					>
+						<span data-uxui-umami-metric>
+							{pageViewsLabel}
+							<span data-uxui-umami-pageviews data-uxui-umami-value>--</span>
+						</span>
+						<span class="uxui-umami-stats__separator" aria-hidden="true">·</span>
+						<span data-uxui-umami-metric>
+							{visitsLabel}
+							<span data-uxui-umami-visits data-uxui-umami-value>--</span>
+						</span>
+					</span>
+				</div>
+			</>
+		) : (
+			<>
+				<MetaIcon icon="material-symbols:visibility-outline-rounded" />
+				<span
+					data-uxui-umami-display
+					aria-live="polite"
+					aria-atomic="true"
+					aria-busy="true"
+				>
+					<span data-uxui-umami-metric>
+						{pageViewsLabel}
+						<span data-uxui-umami-pageviews data-uxui-umami-value>--</span>
+					</span>
+					<span class="uxui-umami-stats__separator" aria-hidden="true">·</span>
+					<span data-uxui-umami-metric>
+						{visitsLabel}
+						<span data-uxui-umami-visits data-uxui-umami-value>--</span>
+					</span>
+				</span>
+			</>
+		)}
+	</div>
+)}

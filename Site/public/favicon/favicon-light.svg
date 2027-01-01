@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="UXUI logo">
+  <rect width="512" height="512" rx="118" fill="#f4f1fa"/>
+  <path d="M 287.2 109.3 A 150 150 0 0 1 402.7 224.8" fill="none" stroke="#6750a4" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 402.7 287.2 A 150 150 0 0 1 287.2 402.7" fill="none" stroke="#a99bc4" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 224.8 402.7 A 150 150 0 0 1 109.3 287.2" fill="none" stroke="#6750a4" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 109.3 224.8 A 150 150 0 0 1 224.8 109.3" fill="none" stroke="#a99bc4" stroke-width="58" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="46" fill="none" stroke="#6750a4" stroke-width="34"/>
+  <circle cx="256" cy="256" r="16" fill="#f4f1fa"/>
+</svg>

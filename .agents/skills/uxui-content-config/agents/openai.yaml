@@ -1,0 +1,4 @@
+interface:
+  display_name: "UXUI Content Configuration"
+  short_description: "Configure content sources and YAML overlays for UXUI."
+  default_prompt: "Use $uxui-content-config to configure my UXUI content repository and validate its YAML overlays."
