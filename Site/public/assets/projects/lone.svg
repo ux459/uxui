@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="孤身一人 Lone 项目封面">
+	<defs>
+		<radialGradient id="lone-cone" cx="0.5" cy="0.28" r="0.72">
+			<stop offset="0" stop-color="#cfe9ee" stop-opacity="0.5" />
+			<stop offset="0.45" stop-color="#9fd6e0" stop-opacity="0.12" />
+			<stop offset="1" stop-color="#000000" stop-opacity="0" />
+		</radialGradient>
+		<linearGradient id="lone-wall" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#0b1419" />
+			<stop offset="1" stop-color="#050a0d" />
+		</linearGradient>
+	</defs>
+	<rect width="1200" height="600" fill="url(#lone-wall)" />
+	<g stroke="#2b4a52" stroke-opacity="0.5" stroke-width="2" fill="none">
+		<path d="M0 0L470 210V390L0 600" />
+		<path d="M1200 0L730 210V390L1200 600" />
+		<path d="M470 210H730V390H470Z" />
+		<path d="M0 300H470M730 300H1200" stroke-opacity="0.25" />
+	</g>
+	<ellipse cx="600" cy="300" rx="620" ry="360" fill="url(#lone-cone)" />
+	<g stroke="#cdeef4" stroke-opacity="0.28" stroke-width="2">
+		<path d="M380 60L340 220" />
+		<path d="M520 40L500 200" />
+		<path d="M700 50L730 210" />
+		<path d="M860 70L910 230" />
+		<path d="M300 120L270 260" />
+		<path d="M980 110L1040 270" />
+	</g>
+	<circle cx="600" cy="300" r="6" fill="#ff4d4d" />
+	<circle cx="600" cy="300" r="14" fill="none" stroke="#ff4d4d" stroke-opacity="0.4" />
+	<path d="M470 390H730L760 600H440Z" fill="#05090c" fill-opacity="0.7" />
+</svg>

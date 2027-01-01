@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Spak">
+  <title>Spak</title>
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.75" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEF0F6"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFA83A"/>
+      <stop offset="1" stop-color="#FF6B00"/>
+    </linearGradient>
+    <linearGradient id="sparkFace" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#FFC24D"/>
+      <stop offset="0.38" stop-color="#FF8A00"/>
+      <stop offset="1" stop-color="#E85500"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(6 6) scale(0.25)">
+      <g>
+        
+
+        
+
+        <rect x="56" y="74" width="912" height="912" rx="208" ry="208" fill="#C74600"/>
+        <rect x="56" y="56" width="912" height="912" rx="208" ry="208" fill="url(#face)" stroke="url(#edge)" stroke-width="56"/>
+        <rect x="86" y="86" width="852" height="852" rx="184" ry="184" fill="none" stroke="#FF8A00" stroke-opacity="0.16" stroke-width="8"/>
+
+        <g>
+          <path d="M512 168 C548 374 652 478 858 514 C652 550 548 654 512 860 C476 654 372 550 166 514 C372 478 476 374 512 168 Z" fill="none" stroke-width="54" stroke-linejoin="round" stroke-linecap="round" stroke="#C24A00" transform="translate(5 6)"/>
+          <path d="M512 168 C548 374 652 478 858 514 C652 550 548 654 512 860 C476 654 372 550 166 514 C372 478 476 374 512 168 Z" fill="none" stroke-width="54" stroke-linejoin="round" stroke-linecap="round" stroke="#AE4000" transform="translate(10 12)"/>
+          <path d="M512 168 C548 374 652 478 858 514 C652 550 548 654 512 860 C476 654 372 550 166 514 C372 478 476 374 512 168 Z" fill="none" stroke-width="54" stroke-linejoin="round" stroke-linecap="round" stroke="#983700" transform="translate(15 18)"/>
+          <path d="M512 168 C548 374 652 478 858 514 C652 550 548 654 512 860 C476 654 372 550 166 514 C372 478 476 374 512 168 Z" fill="none" stroke-width="54" stroke-linejoin="round" stroke-linecap="round" stroke="#822E00" transform="translate(20 24)"/>
+          <path d="M512 168 C548 374 652 478 858 514 C652 550 548 654 512 860 C476 654 372 550 166 514 C372 478 476 374 512 168 Z" fill="none" stroke-width="54" stroke-linejoin="round" stroke-linecap="round" stroke="url(#sparkFace)"/>
+        </g>
+
+        
+
+        <g transform="translate(34 30) rotate(-12 726 726)">
+          <rect x="636" y="650" width="188" height="188" rx="52" ry="52" fill="#B84200"/>
+          <rect x="636" y="644" width="188" height="188" rx="52" ry="52" fill="#CE4E00"/>
+          <rect x="636" y="638" width="188" height="188" rx="52" ry="52" fill="#DE5600"/>
+          <rect x="636" y="636" width="188" height="188" rx="52" ry="52" fill="#FFFFFF"/>
+          <rect x="636" y="636" width="188" height="188" rx="52" ry="52" fill="none" stroke="url(#sparkFace)" stroke-width="44"/>
+          <rect x="700" y="700" width="60" height="60" rx="16" ry="16" fill="none" stroke="url(#sparkFace)" stroke-width="24"/>
+        </g>
+      </g>
+    </g>
+</svg>

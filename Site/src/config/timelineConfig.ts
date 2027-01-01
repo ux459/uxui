@@ -18,29 +18,9 @@ export const timelineConfig: TimelineConfig = withUserConfig("timeline", {
 	description: "$t:timelineBanner",
 	categories: [
 		{
-			key: "milestone",
-			label: "Milestones",
-			icon: "material-symbols:flag-rounded",
-		},
-		{
 			key: "project",
-			label: "Projects",
+			label: "项目经历",
 			icon: "material-symbols:code-rounded",
-		},
-		{
-			key: "career",
-			label: "Career",
-			icon: "material-symbols:work-rounded",
-		},
-		{
-			key: "education",
-			label: "Education",
-			icon: "material-symbols:school-rounded",
-		},
-		{
-			key: "life",
-			label: "Life",
-			icon: "material-symbols:favorite-rounded",
 		},
 	],
 	order: "desc",

@@ -45,7 +45,11 @@ function validateRepoPath(path, owner, field) {
 		fail(`${owner}.${field} 必须是仓库内相对路径：${path}`);
 		return;
 	}
-	if (!existsSync(join(root, ...path.split("/")))) {
+	const parts = path.split("/");
+	if (
+		!existsSync(join(root, ...parts)) &&
+		!existsSync(join(root, "..", ...parts))
+	) {
 		fail(`${owner}.${field} 指向不存在的文件：${path}`);
 	}
 }

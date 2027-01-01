@@ -23,7 +23,7 @@ import {
  * 启用条件：enable 为 true，sidebarConfig.components 中的 music 条目也要启用，
  * 并且所选模式下至少有一首有效曲目或一个有效的在线资源 ID。
  * 以下示例只列出需要调整的字段。保留 defaultVolume、defaultMode 等公共配置。
- * 当前演示使用 mixed；省略 provider 时回退为 local。
+ * 当前使用 local：只播放 src/data/music.ts 登记的本地曲目。
  *
  * 【四种工作模式（Provider）使用指南】
  * ─────────────────────────────────────────────────────────────────────────────
@@ -83,7 +83,7 @@ import {
  */
 export const musicConfig: MusicConfig = withUserConfig("music", {
 	enable: true,
-	provider: "mixed",
+	provider: "local",
 	// 默认关闭。开启后仅解析 public 内已登记的音频；只填 source 即可，手填字段优先。
 	parseMetadata: false,
 	// 省略时关闭。有来源才显示入口；同名 .lrc 可独立使用，内嵌歌词还需开启 parseMetadata。
@@ -107,16 +107,6 @@ export const musicConfig: MusicConfig = withUserConfig("music", {
 	// 		translation: "/music/demo.zh.lrc",
 	// 	},
 	// ],
-	meting: {
-		// 网易云 netease、QQ 音乐 tencent、酷狗 kugou；id 填对应平台的资源 ID 字符串。
-		server: "netease",
-		type: "playlist",
-		id: "14164869977",
-		// 自定义接口可填 api: "https://example.org/music?server=:server&type=:type&id=:id&r=:r"。
-		// 进入视口时预取歌单元数据（不预取音频和歌词正文）：
-		// "metadata"（取）| "none"（默认，播放或展开歌单时请求；纯在线模式在请求前显示「尚未请求」）
-		preload: "none",
-	},
 	// 初始封面特效（点击封面可循环切换，刷新后回到此处配置；减弱动态效果时不旋转、过渡直接到位）：
 	// "rotating-cookie"（默认，十二瓣曲奇轮廓 30s/圈旋转，暂停收回正圆，图片固定）
 	// "swaying-square"（圆角方形轮廓 ±10° 轻摆、8s 往返，暂停收回正圆，图片固定）

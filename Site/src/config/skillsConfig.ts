@@ -18,18 +18,28 @@ export const skillsConfig: SkillsConfig = withUserConfig("skills", {
 	categories: [
 		{
 			key: "frontend",
-			label: "Frontend",
+			label: "前端开发",
 			icon: "material-symbols:web-rounded",
 		},
 		{
 			key: "backend",
-			label: "Backend",
+			label: "后端开发",
 			icon: "material-symbols:dns-rounded",
 		},
 		{
-			key: "tooling",
-			label: "Tooling",
+			key: "game",
+			label: "游戏开发",
+			icon: "material-symbols:sports-esports-outline-rounded",
+		},
+		{
+			key: "tools",
+			label: "开发工具",
 			icon: "material-symbols:construction-rounded",
+		},
+		{
+			key: "other",
+			label: "其他技能",
+			icon: "material-symbols:category-outline-rounded",
 		},
 	],
 	// disabledNames: [],

@@ -63,9 +63,9 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		pageKey: "anime",
 	},
 	Compass: {
-		name: i18n(I18nKey.compass),
+		name: "AI 工具",
 		url: "/compass/",
-		icon: "material-symbols:explore-rounded",
+		icon: "material-symbols:smart-toy-outline-rounded",
 		pageKey: "compass",
 	},
 	Skills: {
@@ -130,7 +130,7 @@ export const LinkPresets: Record<string, NavBarLink> = {
 	},
 	GitHub: {
 		name: "GitHub",
-		url: "https://github.com/LyraVoid/UXUI",
+		url: "https://github.com/ux459",
 		icon: "fa7-brands:github",
 		external: true,
 		pageKey: "github",

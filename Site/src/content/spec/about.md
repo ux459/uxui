@@ -1,26 +1,24 @@
-# About UXUI
+# 关于
 
-Welcome to the demo site of **UXUI** (白音) — an expressive, anime-inspired blog theme built on the **Material 3 Expressive (M3E)** design system.
+呃，反正是新建的。
 
-::github{repo="LyraVoid/UXUI"}
+AroCobo。一个废物，偶尔折腾点东西，折腾完就懒得写。
 
-## ✦ Design & Philosophy
+这个站是拿 Astro + UXUI 主题自己改的，纯折腾。文章不多（至少现在是的），随便逛逛就行。
 
-UXUI aims to combine the warmth of expressive anime aesthetics with the rigor of modern web engineering:
+顺便一提，整站是用 DSH 在手机上一句句改出来的。
 
-- **Dynamic Chromatic Spell**: Full dynamic HCT palette generation responding seamlessly to light/dark modes and user preferences with zero layout shifts.
-- **Seamless Shell Navigation**: Persistent application shell driven by Swup for continuous music playback, smooth page transitions, and preserved state.
-- **Rich Story Grimoire**: Markdown and MDX authoring with KaTeX math, Mermaid diagrams, interactive admonitions, expressive code blocks, and adaptive image galleries.
-- **Zero Extra Burden**: Optional integrations (comments, analytics, music widgets) load dynamically on demand — zero DOM footprint and zero bundle overhead when disabled.
+## 折腾过的东西
 
-## ✦ Tech Stack
+主要是 [Spak](https://gitee.com/starpak/spak)，一个插件优先的 Node 运行时。内核、CLI、桌面壳、应用、模组全是包，装什么换什么自己定。
 
-- **Framework**: [Astro 7](https://astro.build/) & [Svelte 5](https://svelte.dev/) (Runes-driven islands)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) & [Stylus](https://stylus-lang.com/)
-- **Design Standard**: [Material 3 Expressive](https://m3.material.io/)
-- **Typography**: Outfit & Yozai (悠哉圆体) with automated build-time subsetting
-- **Search Engine**: [Pagefind](https://pagefind.app/) offline full-text search
+目标很简单：先把它变成缝合怪。还在折腾，别抱太大期待。
 
-## ✦ Credits
+## 怎么找到我
 
-- **Font**: [Yozai Font (悠哉字体)](https://github.com/lxgw/yozai-font) by [lxgw](https://github.com/lxgw)
+- B 站：[空间](https://space.bilibili.com/3546557307685401)
+- GitHub：[ux459](https://github.com/ux459)
+
+更新随缘。想起来了写一篇，想不起来就算了。
+
+催更无效 ✌︎㋡

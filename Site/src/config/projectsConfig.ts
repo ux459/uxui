@@ -17,14 +17,24 @@ export const projectsConfig: ProjectsConfig = withUserConfig("projects", {
 	description: "$t:projectsBanner",
 	categories: [
 		{
-			key: "theme",
-			label: "Theme",
-			icon: "material-symbols:palette-outline-rounded",
+			key: "tool",
+			label: "工具",
+			icon: "material-symbols:terminal-rounded",
 		},
 		{
-			key: "android",
-			label: "Android",
-			icon: "material-symbols:android-rounded",
+			key: "web",
+			label: "网页应用",
+			icon: "material-symbols:language-rounded",
+		},
+		{
+			key: "game",
+			label: "游戏",
+			icon: "material-symbols:sports-esports-outline-rounded",
+		},
+		{
+			key: "app",
+			label: "应用",
+			icon: "material-symbols:apps-rounded",
 		},
 	],
 	// disabledKeys: [],

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="ThePValue 项目封面">
+	<defs>
+		<linearGradient id="tpv-bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#0a0f13" />
+			<stop offset="1" stop-color="#101a1f" />
+		</linearGradient>
+		<linearGradient id="tpv-scan" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#4fd6e6" stop-opacity="0.18" />
+			<stop offset="1" stop-color="#4fd6e6" stop-opacity="0" />
+		</linearGradient>
+	</defs>
+	<rect width="1200" height="600" fill="url(#tpv-bg)" />
+	<rect y="120" width="1200" height="180" fill="url(#tpv-scan)" />
+	<g stroke="#4fd6e6" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round">
+		<path d="M600 120V470" />
+		<path d="M360 210H840" />
+	</g>
+	<g fill="none" stroke="#4fd6e6" stroke-width="3">
+		<path d="M360 210L300 300H420Z" />
+		<path d="M840 210L780 360H900Z" />
+	</g>
+	<rect x="286" y="300" width="148" height="28" rx="14" fill="#4fd6e6" fill-opacity="0.22" stroke="#4fd6e6" stroke-opacity="0.55" />
+	<rect x="766" y="360" width="148" height="28" rx="14" fill="#4fd6e6" fill-opacity="0.12" stroke="#4fd6e6" stroke-opacity="0.35" />
+	<g stroke="#9fe9f2" stroke-opacity="0.3" stroke-width="2">
+		<path d="M150 470H1050" />
+		<path d="M150 470v-24M300 470v-14M450 470v-24M600 470v-14M750 470v-24M900 470v-14M1050 470v-24" />
+	</g>
+	<circle cx="600" cy="300" r="9" fill="#ff4d4d" />
+	<path d="M1040 150l44 76h-88Z" fill="none" stroke="#ff4d4d" stroke-opacity="0.75" stroke-width="3" />
+	<path d="M1040 182v18M1040 212v2" stroke="#ff4d4d" stroke-width="4" stroke-linecap="round" />
+</svg>

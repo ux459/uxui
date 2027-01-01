@@ -6,6 +6,8 @@
  *   省略时瓷砖显示 label 首字母 tonal 块（不自动抓取 favicon）。
  * - image：用户自定义图片 URL（http(s)/绝对路径），优先于 icon 渲染；
  *   加载失败自动降级为首字母块。
+ *
+ * 当前内容：我使用的 AI 工具（沿用旧站 ai-tools 页）。
  */
 
 /** 单条站点记录 */
@@ -37,82 +39,46 @@ export interface CompassShelf {
 
 export const compassData: CompassShelf[] = [
 	{
-		key: "dev",
-		name: "Development",
-		icon: "material-symbols:code-rounded",
-		blurb: "Sites I keep open while writing code",
+		key: "ai",
+		name: "AI 工具",
+		icon: "material-symbols:smart-toy-outline-rounded",
+		blurb: "目前在日常工作流中常用的 AI 助手与服务",
 		entries: [
 			{
-				label: "GitHub",
-				href: "https://github.com",
-				note: "Code hosting & collaboration",
-				icon: "fa7-brands:github",
+				label: "DeepSeek Chat",
+				href: "https://chat.deepseek.com",
+				note: "每天 · 最常用的 AI 聊天工具。",
+				icon: "simple-icons:deepseek",
 			},
 			{
-				label: "MDN",
-				href: "https://developer.mozilla.org",
-				note: "Authoritative web docs",
-				icon: "material-symbols:menu-book-rounded",
+				label: "Operit",
+				href: "https://github.com/AAswordman/Operit",
+				note: "偶尔 · 已经成为过去式了。之前喜欢用的 harness，因为 bug 太多，被我抛弃了。",
+				icon: "material-symbols:smart-toy-outline-rounded",
 			},
 			{
-				label: "Stack Overflow",
-				href: "https://stackoverflow.com",
-				note: "Q&A and debugging",
-			},
-		],
-	},
-	{
-		key: "design",
-		name: "Design",
-		icon: "material-symbols:palette-outline-rounded",
-		blurb: "Colors, icons and inspiration",
-		entries: [
-			{
-				label: "Iconify",
-				href: "https://icon-sets.iconify.design",
-				note: "Searchable open-source icon sets",
+				label: "opencode",
+				href: "https://github.com/sst/opencode",
+				note: "每天 · 哦，不不不，竟然是真神！",
+				icon: "simple-icons:opencode",
 			},
 			{
-				label: "Material Symbols",
-				href: "https://fonts.google.com/icons",
-				note: "Official M3 icon set",
-				icon: "material-symbols:star-rounded",
+				label: "opencode2",
+				href: "https://opencode.ai",
+				note: "每周 · 感觉没添加什么，但也不错了。",
+				icon: "simple-icons:opencode",
 			},
 			{
-				label: "Excalidraw",
-				href: "https://excalidraw.com",
-				note: "Hand-drawn whiteboard collaboration",
-			},
-		],
-	},
-	{
-		key: "tools",
-		name: "Tools",
-		icon: "material-symbols:build-outline-rounded",
-		entries: [
-			{
-				label: "Squoosh",
-				href: "https://squoosh.app",
-				note: "Image compression & conversion",
+				label: "Dsh",
+				href: "https://github.com/deepseek-ai/deepseek-harness",
+				note: "每天 · DeepSeek Harness。梁圣牛逼！",
+				icon: "simple-icons:deepseek",
 			},
 			{
-				label: "Regex101",
-				href: "https://regex101.com",
-				note: "Regex testing & debugging",
-			},
-		],
-	},
-	{
-		key: "reads",
-		name: "Reading",
-		icon: "material-symbols:auto-stories-outline-rounded",
-		entries: [
-			{ label: "Hacker News", href: "https://news.ycombinator.com" },
-			{ label: "V2EX", href: "https://www.v2ex.com" },
-			{
-				label: "Solidot",
-				href: "https://www.solidot.org",
-				note: "Tech and culture news",
+				label: "Qwen Code CLI",
+				href: "https://github.com/QwenLM/qwen-code",
+				note: "偶尔 · 这可是我的启蒙老师口牙！",
+				icon: "simple-icons:qwen",
 			},
 		],
 	},

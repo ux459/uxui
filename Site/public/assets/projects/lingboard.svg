@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="LingBoard 项目封面">
+	<defs>
+		<linearGradient id="lb-bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#081014" />
+			<stop offset="1" stop-color="#0b1a20" />
+		</linearGradient>
+		<pattern id="lb-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+			<circle cx="2" cy="2" r="2" fill="#4fd6e6" fill-opacity="0.18" />
+		</pattern>
+	</defs>
+	<rect width="1200" height="600" fill="url(#lb-bg)" />
+	<rect width="1200" height="600" fill="url(#lb-dots)" />
+	<rect x="80" y="70" width="1040" height="460" rx="18" fill="none" stroke="#4fd6e6" stroke-opacity="0.28" stroke-dasharray="10 12" />
+	<path d="M220 420C320 240 430 470 540 300S760 140 880 250s160 150 220 120" fill="none" stroke="#4fd6e6" stroke-width="6" stroke-linecap="round" stroke-opacity="0.85" />
+	<g fill="#071014" stroke="#4fd6e6" stroke-width="4">
+		<circle cx="220" cy="420" r="10" />
+		<circle cx="540" cy="300" r="10" />
+		<circle cx="880" cy="250" r="10" />
+	</g>
+	<g fill="none" stroke="#9fe9f2" stroke-opacity="0.35" stroke-width="2">
+		<rect x="820" y="330" width="210" height="130" rx="14" />
+		<path d="M850 360H1000M850 392H960M850 424H990" />
+	</g>
+</svg>

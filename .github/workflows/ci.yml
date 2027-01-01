@@ -14,6 +14,10 @@ concurrency:
 permissions:
   contents: read
 
+defaults:
+  run:
+    working-directory: Site
+
 jobs:
   changes:
     name: Detect changed paths
@@ -73,6 +77,7 @@ jobs:
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           # Omit the version so the action reads `packageManager` from package.json.
+          package_json_file: Site/package.json
           run_install: false
 
       - name: Set up Node.js
@@ -80,7 +85,7 @@ jobs:
         with:
           node-version: 26.13.0
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: Site/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -104,6 +109,7 @@ jobs:
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           # Omit the version so the action reads `packageManager` from package.json.
+          package_json_file: Site/package.json
           run_install: false
 
       - name: Set up Node.js
@@ -111,7 +117,7 @@ jobs:
         with:
           node-version: 26.13.0
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: Site/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -149,6 +155,7 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
+          package_json_file: Site/package.json
           run_install: false
 
       - name: Set up Node.js
@@ -156,7 +163,7 @@ jobs:
         with:
           node-version: 26.13.0
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: Site/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -183,6 +190,7 @@ jobs:
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           # Omit the version so the action reads `packageManager` from package.json.
+          package_json_file: Site/package.json
           run_install: false
 
       - name: Set up Node.js
@@ -190,7 +198,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: Site/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -203,10 +211,10 @@ jobs:
       - name: Restore optimised images
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
-          path: node_modules/.astro/assets
-          key: ${{ runner.os }}-astro-assets-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('src/**/*.png', 'src/**/*.jpg', 'src/**/*.jpeg', 'src/**/*.webp', 'src/**/*.avif', 'src/**/*.gif', 'public/**/*.png', 'public/**/*.jpg', 'public/**/*.jpeg', 'public/**/*.webp') }}
+          path: Site/node_modules/.astro/assets
+          key: ${{ runner.os }}-astro-assets-${{ hashFiles('Site/pnpm-lock.yaml') }}-${{ hashFiles('Site/src/**/*.png', 'Site/src/**/*.jpg', 'Site/src/**/*.jpeg', 'Site/src/**/*.webp', 'Site/src/**/*.avif', 'Site/src/**/*.gif', 'Site/public/**/*.png', 'Site/public/**/*.jpg', 'Site/public/**/*.jpeg', 'Site/public/**/*.webp') }}
           restore-keys: |
-            ${{ runner.os }}-astro-assets-${{ hashFiles('pnpm-lock.yaml') }}-
+            ${{ runner.os }}-astro-assets-${{ hashFiles('Site/pnpm-lock.yaml') }}-
 
       - name: Build production site
         run: pnpm build
@@ -235,6 +243,7 @@ jobs:
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           # Omit the version so the action reads `packageManager` from package.json.
+          package_json_file: Site/package.json
           run_install: false
 
       - name: Set up Node.js
@@ -242,7 +251,7 @@ jobs:
         with:
           node-version: 26.13.0
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: Site/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -353,6 +362,7 @@ jobs:
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           # Omit the version so the action reads `packageManager` from package.json.
+          package_json_file: Site/package.json
           run_install: false
 
       - name: Set up Node.js
@@ -360,7 +370,7 @@ jobs:
         with:
           node-version: 26.13.0
           cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+          cache-dependency-path: Site/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -412,6 +422,7 @@ jobs:
         uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
         with:
           # Omit the version so the action reads `packageManager` from package.json.
+          package_json_file: Site/package.json
           run_install: false
 
       - name: Set up Node.js

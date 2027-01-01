@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-label="Cobo Blog 项目封面">
+	<defs>
+		<linearGradient id="sat-bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#071014" />
+			<stop offset="1" stop-color="#0c1a20" />
+		</linearGradient>
+	</defs>
+	<rect width="1200" height="600" fill="url(#sat-bg)" />
+	<g opacity="0.85">
+		<rect x="120" y="120" width="10" height="300" rx="5" fill="#4fd6e6" />
+		<rect x="170" y="140" width="420" height="34" rx="10" fill="#4fd6e6" fill-opacity="0.85" />
+		<rect x="170" y="200" width="300" height="18" rx="9" fill="#9fe9f2" fill-opacity="0.35" />
+		<rect x="170" y="250" width="560" height="14" rx="7" fill="#9fe9f2" fill-opacity="0.22" />
+		<rect x="170" y="286" width="520" height="14" rx="7" fill="#9fe9f2" fill-opacity="0.22" />
+		<rect x="170" y="322" width="470" height="14" rx="7" fill="#9fe9f2" fill-opacity="0.22" />
+		<rect x="170" y="380" width="150" height="40" rx="20" fill="#4fd6e6" fill-opacity="0.18" stroke="#4fd6e6" stroke-opacity="0.6" />
+	</g>
+	<g fill="none" stroke="#4fd6e6" stroke-opacity="0.5" stroke-width="3">
+		<path d="M0 500c60 0 110-26 170-26s110 26 170 26 110-26 170-26 110 26 170 26 110-26 170-26 110 26 170 26 110-26 180-26" />
+		<path d="M0 528c60 0 110-26 170-26s110 26 170 26 110-26 170-26 110 26 170 26 110-26 170-26 110 26 170 26 110-26 180-26" stroke-opacity="0.25" />
+	</g>
+	<g fill="#4fd6e6" fill-opacity="0.35">
+		<circle cx="820" cy="180" r="4" />
+		<circle cx="860" cy="180" r="4" />
+		<circle cx="900" cy="180" r="4" />
+		<circle cx="940" cy="180" r="4" />
+	</g>
+</svg>
