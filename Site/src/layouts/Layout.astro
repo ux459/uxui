@@ -375,6 +375,7 @@ import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
 import { WALLPAPER_MODE_CHANGE_EVENT, BANNER_HEIGHT, BANNER_HEIGHT_EXTEND } from "../constants/constants";
 import { copyPageLink } from "../utils/copy-page-link";
 import { bindEntrance } from "../utils/entrance";
+import { bindScrollInterrupt } from "../utils/swup-scroll-cancel";
 
 function setClickOutsideToClose(panel: string, ignores: string[]) {
 	document.addEventListener('click', event => {
@@ -452,6 +453,8 @@ const setup = () => {
 		window.swup.hooks.on('scroll:start', () => { if (visitActive) scrollStarted = true; });
 		window.swup.hooks.on('scroll:end', finishVisit);
 	}
+	// 手势滚动立即打断 Swup 的回顶动画（scrl 只认 mousewheel，触摸/键盘会抢不回）
+	bindScrollInterrupt({ swup: () => window.swup });
 };
 if (window.swup?.hooks) setup();
 else document.addEventListener('swup:enable', setup, { once: true });
