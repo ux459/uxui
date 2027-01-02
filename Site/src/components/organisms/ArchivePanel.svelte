@@ -188,7 +188,7 @@ $effect(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="archive-panel px-8 py-6">
+<Card color="var(--card-bg)" radius="l" class="archive-panel px-8 py-6" entrance="tilt">
 	<PageHeader
 		class={filterCrumb ? "archive-panel__filtered-header" : ""}
 		icon="material-symbols:archive-outline-rounded"

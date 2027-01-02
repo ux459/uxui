@@ -3,10 +3,9 @@ import Button from "@components/atoms/action/Button.svelte";
 import Icon from "@components/atoms/display/Icon.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { reveal } from "@utils/motion";
 import type { ProjectItem, ProjectPhase } from "@/types/projectsConfig";
 
-let { project, delay = 0 }: { project: ProjectItem; delay?: number } = $props();
+let { project }: { project: ProjectItem } = $props();
 
 let coverFailed = $state(false);
 
@@ -42,8 +41,7 @@ const showCover = $derived(Boolean(project.cover) && !coverFailed);
 <article
 	class={`collection-card project-card ${showCover ? "project-card--with-cover" : "project-card--without-cover"} ${project.featured ? "project-card--featured" : ""}`}
 	data-project={project.key}
-	data-ssr-shown={typeof document === "undefined" ? "" : undefined}
-	use:reveal={{ delay }}
+	data-entrance="rise"
 >
 	{#if showCover}
 		{#if project.website}

@@ -20,6 +20,8 @@ interface Props {
 	sizes?: string;
 	formats?: Array<"avif" | "webp">;
 	quality?: number;
+	/** 入场动效变体；省略不参与 */
+	entrance?: string;
 }
 
 const {
@@ -35,6 +37,7 @@ const {
 	sizes,
 	formats,
 	quality,
+	entrance,
 } = Astro.props;
 const className = Astro.props.class;
 
@@ -83,6 +86,7 @@ const resolvedAspectRatio =
 		bloomEnabled && 'image-bloom-container'
 	]}
 	style={[`aspect-ratio: ${resolvedAspectRatio}`, bloomVars].filter(Boolean).join("; ")}
+	data-entrance={entrance || undefined}
 >
     {isLocal && !img && <span data-missing-image></span>}
     {bloomEnabled && <div class="image-bloom-layer" aria-hidden="true"></div>}

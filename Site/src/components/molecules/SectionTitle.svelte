@@ -19,7 +19,7 @@ let {
 } = $props();
 </script>
 
-<div class="section-title {className}">
+<div class="section-title {className}" data-entrance="mask" data-entrance-delay="70">
 	<div class="section-title__row">
 		{#if icon}
 			<span class="section-title__icon" aria-hidden="true">

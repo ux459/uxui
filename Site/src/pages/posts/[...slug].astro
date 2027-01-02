@@ -257,9 +257,9 @@ const jsonLd = {
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
     {hidden && <meta slot="head" name="robots" content="noindex, nofollow" />}
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
-		<Card color="var(--card-bg)" radius="l" class="post-card z-10 px-6 md:px-9 pt-6 pb-4 relative w-full">
+		<Card color="var(--card-bg)" radius="l" class="post-card z-10 px-6 md:px-9 pt-6 pb-4 relative w-full" entrance="mask">
 			<!-- word count and reading time -->
-			<div class="flex flex-row text-[var(--on-surface-variant)] gap-5 mb-3 transition onload-animation">
+			<div class="flex flex-row text-[var(--on-surface-variant)] gap-5 mb-3 transition" data-entrance="text" data-entrance-delay="100">
 				<div class="flex flex-row items-center">
 					<div class="transition h-6 w-6 rounded-[var(--shape-corner-xs)] bg-[var(--surface-container-high)] text-[var(--on-surface-variant)] flex items-center justify-center mr-2">
 						<Icon icon="material-symbols:notes-rounded"></Icon>
@@ -280,7 +280,7 @@ const jsonLd = {
 			</div>
 
 			<!-- title -->
-			<div class="relative onload-animation">
+			<div class="relative" data-entrance="mask" data-entrance-delay="180">
 				<div
 					data-pagefind-body={hidden ? undefined : true}
 					data-pagefind-weight={hidden ? undefined : "10"}
@@ -304,7 +304,7 @@ const jsonLd = {
 			</div>
 
 			<!-- metadata -->
-			<div class="onload-animation">
+			<div data-entrance="text" data-entrance-delay="240">
 				{isEncrypted && entry.data.hideHomeContent ? (
 					<div class="flex flex-wrap items-center gap-2 mb-5">
 						<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-container-highest)] text-xs font-semibold text-[var(--primary)]">
@@ -322,7 +322,7 @@ const jsonLd = {
 					></PostMetadata>
 				)}
 				{seriesCardVisible && seriesCardAtTop && series && (
-					<SeriesCard context={series} class="mb-5 onload-animation" />
+					<SeriesCard context={series} class="mb-5" entrance="pop" />
 				)}
 				{!entry.data.image && <div class="border-[var(--outline-variant)] border-dashed border-b-[1px] mb-5"></div>}
 			</div>
@@ -334,7 +334,8 @@ const jsonLd = {
 					id="post-cover"
 					src={entry.data.image}
 					basePath={imageBasePath}
-					class="mb-8 rounded-xl banner-container onload-animation"
+					class="mb-8 rounded-xl banner-container"
+					entrance="zoom"
 					loading="eager"
 					fetchPriority="high"
 					widths={[360, 720, 1080, 1440]}
@@ -353,7 +354,7 @@ const jsonLd = {
                     <Content />
                 </EncryptedContent>
             ) : (
-                <Markdown class="mb-6 onload-animation" indexable={!hidden}>
+                <Markdown class="mb-6" indexable={!hidden}>
                     <Content />
                 </Markdown>
             )}
@@ -362,10 +363,10 @@ const jsonLd = {
 			    并排在版权、分享与 Continue reading 这些收尾区块之前——系列导航是「继续读」，
 			    应先于署名/分发/相关推荐（页面实际顺序：系列 → 版权 → 分享 → 延伸阅读 → 评论 → 更新提示 → 全局 post-nav） */}
 			{seriesCardVisible && !seriesCardAtTop && series && (
-				<SeriesCard context={series} class="mb-6 onload-animation" />
+				<SeriesCard context={series} class="mb-6" entrance="pop" />
 			)}
 
-			{postLicense.enable && <License title={entry.data.title} slug={entry.id} pubDate={entry.data.published} license={postLicense} class="mb-6 rounded-xl license-container onload-animation"></License>}
+			{postLicense.enable && <License title={entry.data.title} slug={entry.id} pubDate={entry.data.published} license={postLicense} class="mb-6 rounded-xl license-container" entrance="tilt"></License>}
 
 			{shareOptions && (
 				<ArticleShare
@@ -379,14 +380,15 @@ const jsonLd = {
 					postPath={canonicalPostUrl}
 					coverSelector={entry.data.image ? "#post-cover img" : undefined}
 					avatarUrl={authorAvatarUrl}
-					class="mb-6 rounded-xl onload-animation"
+					class="mb-6 rounded-xl"
+					entrance="rise"
 				/>
 			)}
 
 			<ArticleDiscovery
 				related={discovery.related}
 				random={discovery.random}
-				class="onload-animation"
+				entrance="rise"
 			/>
 
 		</Card>
@@ -400,14 +402,15 @@ const jsonLd = {
             language: entry.data.lang || siteConfig.lang,
         }}
         postCommentEnabled={entry.data.comment}
-        class="onload-animation"
+        entrance="tilt"
     />
 
     {lastUpdatedNotice && (
         <LastUpdatedNotice
             date={updatedInstant}
             minimumAgeDays={lastUpdatedNotice.minimumAgeDays}
-            class="mb-4 onload-animation"
+            class="mb-4"
+            entrance="text"
         />
     )}
 
@@ -418,6 +421,7 @@ const jsonLd = {
                 color="var(--card-bg)"
                 radius="l"
                 class="post-nav post-nav--prev w-full font-bold h-[3.75rem] max-w-full px-4 !flex items-center !justify-start gap-4"
+                entrance="left"
             >
                 <Icon icon="material-symbols:chevron-left-rounded" class="post-nav__arrow text-[2rem] text-[var(--primary)]" />
                 <div class="post-nav__title overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)]">
@@ -434,6 +438,7 @@ const jsonLd = {
                 color="var(--card-bg)"
                 radius="l"
                 class="post-nav post-nav--next w-full font-bold h-[3.75rem] max-w-full px-4 !flex items-center !justify-end gap-4"
+                entrance="right"
             >
                 <div class="post-nav__title overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)]">
 					{navigation.next.title}

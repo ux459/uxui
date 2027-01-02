@@ -3,10 +3,9 @@ import Button from "@components/atoms/action/Button.svelte";
 import Icon from "@components/atoms/display/Icon.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { reveal } from "@utils/motion";
 import type { DeviceItem, DeviceStatus } from "@/types/devicesConfig";
 
-let { device, delay = 0 }: { device: DeviceItem; delay?: number } = $props();
+let { device }: { device: DeviceItem } = $props();
 
 let coverFailed = $state(false);
 
@@ -36,8 +35,7 @@ const showImage = $derived(Boolean(device.image) && !coverFailed);
 <article
 	class={`collection-card device-card ${showImage ? "device-card--with-image" : "device-card--without-image"} ${device.featured ? "device-card--featured" : ""}`}
 	data-device={device.id}
-	data-ssr-shown={typeof document === "undefined" ? "" : undefined}
-	use:reveal={{ delay }}
+	data-entrance="zoom"
 >
 	{#if showImage}
 		<div class="device-card__media collection-card__media">

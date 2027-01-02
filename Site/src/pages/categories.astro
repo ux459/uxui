@@ -23,7 +23,7 @@ const categorySummary = `${categories.length} ${i18n(categories.length === 1 ? I
 ---
 
 <MainGridLayout title={i18n(I18nKey.categories)} description={categorySummary} page="categories">
-	<Card color="var(--card-bg)" radius="l" class="category-index px-8 py-6">
+	<Card color="var(--card-bg)" radius="l" class="category-index px-8 py-6" entrance="tilt">
 		<PageHeader
 			icon="material-symbols:folder-outline-rounded"
 			title={i18n(I18nKey.categories)}
@@ -32,7 +32,7 @@ const categorySummary = `${categories.length} ${i18n(categories.length === 1 ? I
 		{categories.length > 0 && (
 			<ul class="category-index__list">
 				{categories.map((category) => (
-					<li>
+					<li data-entrance="left">
 						<a class="category-index__row m3-state-layer" href={category.url}>
 							<MetaIcon icon="material-symbols:folder-outline-rounded" />
 							<span class="category-index__name">{category.name}</span>

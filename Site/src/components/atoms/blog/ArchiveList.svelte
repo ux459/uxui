@@ -87,6 +87,7 @@ function toggleGroup(id: string) {
 	{#each groups as g (g.id)}
 		<section
 			class="m3-blog-archive__group"
+			data-entrance="left"
 			aria-labelledby={groupDomId("archive-group", g.id)}
 		>
 			<h2 class="m3-blog-archive__heading">
@@ -122,7 +123,7 @@ function toggleGroup(id: string) {
 			>
 				<ul class="m3-blog-archive__list">
 					{#each g.items as it (it.href)}
-						<li>
+						<li data-entrance="text">
 							<a class="m3-blog-archive__item m3-state-layer" href={it.href}>
 								<span class="m3-blog-archive__date">{it.date}</span>
 								<span class="m3-blog-archive__title">

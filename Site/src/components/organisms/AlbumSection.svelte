@@ -71,7 +71,7 @@ onMount(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="album-section px-3 py-4 sm:px-8 sm:py-6">
+<Card color="var(--card-bg)" radius="l" class="album-section px-3 py-4 sm:px-8 sm:py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:photo-library-outline-rounded"
 		{title}
@@ -91,8 +91,8 @@ onMount(() => {
 	{#if filtered.length > 0}
 		{#key `${selectedTag}|${query}`}
 			<div class="album-section__grid">
-				{#each filtered as album, index (album.id)}
-					<div class="album-section__item" style={`--album-delay: ${Math.min(index, 7) * 45}ms`}>
+				{#each filtered as album (album.id)}
+					<div class="album-section__item">
 						<AlbumCard {album} />
 					</div>
 				{/each}
@@ -124,21 +124,4 @@ onMount(() => {
 	&__item
 		display: grid
 		min-width: 0
-		animation: album-card-in var(--m3e-duration-long) var(--m3e-easing-emphasized-decelerate) both
-		animation-delay: var(--album-delay)
-
-@keyframes album-card-in
-	from
-		opacity: 0
-		transform: translateY(0.5rem)
-	to
-		opacity: 1
-		transform: translateY(0)
-
-:global(html.motion-reduced) .album-section__item
-	animation: none
-
-@media (prefers-reduced-motion: reduce)
-	.album-section__item
-		animation: none
 </style>

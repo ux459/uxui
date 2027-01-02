@@ -108,7 +108,7 @@ $effect(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="projects-section px-3 py-4 sm:px-8 sm:py-6">
+<Card color="var(--card-bg)" radius="l" class="projects-section px-3 py-4 sm:px-8 sm:py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:deployed-code-outline-rounded"
 		{title}
@@ -128,8 +128,8 @@ $effect(() => {
 	{#if filteredItems.length > 0}
 		{#key `${selectedCategory}|${query}`}
 			<div class="projects-section__grid" bind:this={gridEl}>
-				{#each filteredItems as project, index (project.key)}
-					<ProjectCard {project} delay={Math.min(index, 7) * 45} />
+				{#each filteredItems as project (project.key)}
+					<ProjectCard {project} />
 				{/each}
 			</div>
 		{/key}

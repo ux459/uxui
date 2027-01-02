@@ -69,7 +69,7 @@ const pageDescription = seriesConfig.description
 ---
 
 <MainGridLayout title={pageTitle} description={pageDescription} page="series">
-	<Card color="var(--card-bg)" radius="l" class="series-index px-8 py-6">
+	<Card color="var(--card-bg)" radius="l" class="series-index px-8 py-6" entrance="tilt">
 		<PageHeader
 			icon="material-symbols:auto-stories-rounded"
 			title={pageTitle}
@@ -80,6 +80,7 @@ const pageDescription = seriesConfig.description
 				{items.map((item) => (
 					<a
 						class="series-index__card m3-state-layer"
+						data-entrance="pop"
 						href={getSeriesUrl(item.slug)}
 					>
 						<div class="series-index__head">

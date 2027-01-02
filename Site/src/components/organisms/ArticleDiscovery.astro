@@ -11,9 +11,11 @@ interface Props {
 	related: PostForList[];
 	random: PostForList[];
 	class?: string;
+	/** 入场动效变体；省略不参与 */
+	entrance?: string;
 }
 
-const { related, random, class: className } = Astro.props;
+const { related, random, class: className, entrance } = Astro.props;
 const hasRelated = related.length > 0;
 const hasRandom = random.length > 0;
 ---
@@ -22,6 +24,7 @@ const hasRandom = random.length > 0;
 	<section
 		class:list={["article-discovery", className]}
 		data-article-discovery
+		data-entrance={entrance || undefined}
 		aria-labelledby="article-discovery-title"
 	>
 		<header class="article-discovery__header">

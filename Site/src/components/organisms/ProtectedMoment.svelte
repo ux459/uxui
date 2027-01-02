@@ -19,11 +19,9 @@ import { tick } from "svelte";
 let {
 	moment,
 	author,
-	delay = 0,
 }: {
 	moment: ProtectedMomentItem;
 	author: MomentAuthor;
-	delay?: number;
 } = $props();
 
 let unlockedMoment = $state<PublicMomentItem | null>(null);
@@ -85,9 +83,9 @@ async function unlock(serialized: string) {
 </script>
 
 {#if unlockedMoment}
-	<MomentCard moment={unlockedMoment} {author} {delay} />
+	<MomentCard moment={unlockedMoment} {author} />
 {:else}
-	<MomentCard {moment} {author} {delay}>
+	<MomentCard {moment} {author}>
 		<PasswordGate
 			payload={moment.payload}
 			scope={moment.payload.scope}

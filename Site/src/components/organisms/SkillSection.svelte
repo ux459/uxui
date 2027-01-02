@@ -70,7 +70,7 @@ onMount(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="skills-section px-3 py-4 sm:px-8 sm:py-6">
+<Card color="var(--card-bg)" radius="l" class="skills-section px-3 py-4 sm:px-8 sm:py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:workspaces-outline-rounded"
 		{title}
@@ -89,8 +89,8 @@ onMount(() => {
 		/>
 		{#if filteredItems.length > 0}
 			<div class="skills-section__grid">
-				{#each filteredItems as skill, index (skill.name)}
-					<SkillCard {skill} delay={Math.min(index, 7) * 45} />
+				{#each filteredItems as skill (skill.name)}
+					<SkillCard {skill} />
 				{/each}
 			</div>
 		{:else}

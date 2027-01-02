@@ -16,9 +16,11 @@ import { getPostUrlBySlug, getSeriesUrl } from "@utils/url-utils";
 interface Props {
 	context: SeriesPostContext;
 	class?: string;
+	/** 入场动效变体；省略不参与 */
+	entrance?: string;
 }
 
-const { context, class: className = "" } = Astro.props;
+const { context, class: className = "", entrance } = Astro.props;
 
 // `seriesPart` 的 `{index}` / `{total}` 在 10 种语言中同名；这里给数字加粗
 const partMessage = i18n(I18nKey.seriesPart).split(/(\{index\}|\{total\})/g);
@@ -60,6 +62,7 @@ if (context.next) {
 	data-series-card
 	data-series-slug={context.slug}
 	data-series-status={context.status}
+	data-entrance={entrance || undefined}
 	aria-labelledby={headingId}
 >
 	<header class="series-card__head">

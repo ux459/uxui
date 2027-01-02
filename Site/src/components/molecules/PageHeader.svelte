@@ -15,6 +15,8 @@ let {
 	subtitle = "",
 	icon = "",
 	align = "start",
+	entrance = "mask",
+	entranceDelay = 90,
 	class: className = "",
 }: {
 	title: string;
@@ -23,11 +25,20 @@ let {
 	icon?: string;
 	/** 标题对齐：start（默认）/ center */
 	align?: "start" | "center";
+	/** 入场动效变体；传空字符串关闭 */
+	entrance?: string;
+	/** 入场延迟 ms */
+	entranceDelay?: number;
 	class?: string;
 } = $props();
 </script>
 
-<div class="page-header {className}" class:page-header--center={align === "center"}>
+<div
+	class="page-header {className}"
+	class:page-header--center={align === "center"}
+	data-entrance={entrance || undefined}
+	data-entrance-delay={entranceDelay}
+>
 	<div class="page-header__title-row">
 		{#if icon}
 			<span class="page-header__icon" aria-hidden="true">

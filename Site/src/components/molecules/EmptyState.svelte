@@ -15,7 +15,7 @@ let {
 } = $props();
 </script>
 
-<div class="empty-state {className}" role="status">
+<div class="empty-state {className}" role="status" data-entrance="zoom">
 	{#if icon}
 		<span class="empty-state__icon" aria-hidden="true">
 			<Icon {icon} />

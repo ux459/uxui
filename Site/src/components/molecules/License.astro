@@ -14,10 +14,13 @@ interface Props {
 	/** 已解析的版权配置（含作者与转载来源）；缺省使用全站 licenseConfig。 */
 	license?: ResolvedLicenseConfig;
 	class?: string;
+	/** 入场动效变体；省略不参与 */
+	entrance?: string;
 }
 
 const { title, pubDate } = Astro.props;
 const className = Astro.props.class ?? "";
+const entrance = Astro.props.entrance;
 const licenseConf =
 	Astro.props.license ??
 	resolveLicenseConfig(licenseConfig, null, profileConfig.name);
@@ -31,7 +34,7 @@ const postUrl = decodeURIComponent(
 	).toString(),
 );
 ---
-<div class:list={["m3-license-card", className]}>
+<div class:list={["m3-license-card", className]} data-entrance={entrance || undefined}>
 	<div class="m3-license-card__title">
 		{title}
 	</div>

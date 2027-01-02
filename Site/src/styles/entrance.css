@@ -1,0 +1,393 @@
+/* ============================================================
+   M3E 入场动效系统（大幅位移 / 3D 倾斜 / 模糊消散 / 遮罩揭示）
+   ------------------------------------------------------------
+   - 由 src/utils/entrance.ts 负责观察可见性并写入
+     data-entrance-state="entered" 与 --entrance-delay 延迟；
+   - 初始隐藏状态只在 html.motion-ready（JS 可用、非 reduced）下生效，
+     无 JS / 减少动效时内容直接可见；
+   - 动画只使用 opacity / transform / filter / clip-path，结束后通过
+     animation-fill-mode: backwards 释放，不占用后续 hover 的 transform；
+   - 所有规则包在 prefers-reduced-motion: no-preference 内，系统或站点
+     开启减少动效后立即回到终态。
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+	/* ---------- 初始隐藏状态（等待观察器触发） ---------- */
+	html.motion-ready:not(.motion-reduced)
+		[data-entrance]:not([data-entrance="drift"]):not([data-entrance-state="entered"]) {
+		opacity: 0;
+		will-change: opacity, transform, filter, clip-path;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="rise"]:not([data-entrance-state="entered"]) {
+		transform: perspective(1200px) translate3d(0, 5.5rem, 0) scale(0.88) rotateX(10deg);
+		filter: blur(10px);
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="tilt"]:not([data-entrance-state="entered"]) {
+		transform: perspective(1400px) rotateX(22deg) translateY(4.5rem) scale(0.9);
+		transform-origin: 50% 0%;
+		filter: blur(8px);
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="zoom"]:not([data-entrance-state="entered"]) {
+		transform: translate3d(0, 4rem, 0) scale(0.62);
+		filter: blur(16px);
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="pop"]:not([data-entrance-state="entered"]) {
+		transform: translate3d(0, 2.5rem, 0) scale(0.35) rotate(-8deg);
+		filter: blur(12px);
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="left"]:not([data-entrance-state="entered"]) {
+		transform: translate3d(-8rem, 0, 0) rotate(-2.5deg) scale(0.92);
+		filter: blur(8px);
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="right"]:not([data-entrance-state="entered"]) {
+		transform: translate3d(8rem, 0, 0) rotate(2.5deg) scale(0.92);
+		filter: blur(8px);
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="mask"]:not([data-entrance-state="entered"]) {
+		transform: translate3d(0, 2.5rem, 0);
+		clip-path: inset(0 0 100% 0);
+		filter: blur(6px);
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="text"]:not([data-entrance-state="entered"]) {
+		transform: translate3d(0, 3.5rem, 0) scale(0.98);
+		filter: blur(8px);
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="drop"]:not([data-entrance-state="entered"]) {
+		transform: translate3d(0, -5rem, 0) scale(0.96);
+		filter: blur(8px);
+	}
+
+	/* drift：只位移缩放、不控制 opacity，留给自带低透明度/装饰元素 */
+	html.motion-ready:not(.motion-reduced) [data-entrance="drift"]:not([data-entrance-state="entered"]) {
+		transform: translate3d(0, 6rem, 0) scale(0.55) rotate(-10deg);
+	}
+
+	/* ---------- 已触发：播放入场动画 ---------- */
+	html.motion-ready:not(.motion-reduced) [data-entrance="rise"][data-entrance-state="entered"] {
+		animation: m3e-entrance-rise var(--m3e-duration-entrance) var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="tilt"][data-entrance-state="entered"] {
+		animation: m3e-entrance-tilt var(--m3e-duration-entrance-long) var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="zoom"][data-entrance-state="entered"] {
+		animation: m3e-entrance-zoom var(--m3e-duration-entrance) var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="pop"][data-entrance-state="entered"] {
+		animation: m3e-entrance-pop var(--m3e-duration-entrance) var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="left"][data-entrance-state="entered"] {
+		animation: m3e-entrance-left var(--m3e-duration-entrance) var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="right"][data-entrance-state="entered"] {
+		animation: m3e-entrance-right var(--m3e-duration-entrance) var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="mask"][data-entrance-state="entered"] {
+		animation: m3e-entrance-mask var(--m3e-duration-entrance) var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="text"][data-entrance-state="entered"] {
+		animation: m3e-entrance-text var(--m3e-duration-entrance) var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="drop"][data-entrance-state="entered"] {
+		animation: m3e-entrance-drop var(--m3e-duration-entrance) var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="drift"][data-entrance-state="entered"] {
+		animation: m3e-entrance-drift 1200ms var(--m3e-easing-expressive)
+			var(--entrance-delay, 0ms) backwards;
+	}
+
+	/* ---------- Markdown 内容：运行前先隐藏直接子块，避免标记前闪一帧 ---------- */
+	html.motion-ready:not(.motion-reduced)
+		.custom-md[data-markdown-entrance]:not([data-markdown-entrance-ready])
+		> * {
+		opacity: 0;
+		will-change: opacity, transform, filter;
+	}
+
+	/* ---------- 首页横幅文案入场：标题砸入 + 副标题跟进 ---------- */
+	html.motion-ready:not(.motion-reduced)
+		.banner-stage[data-copy-mode="home"]
+		.banner-stage__copy--home
+		h1 {
+		animation: m3e-hero-title-in var(--m3e-duration-entrance-long) var(--m3e-easing-expressive)
+			120ms backwards;
+	}
+
+	html.motion-ready:not(.motion-reduced)
+		.banner-stage[data-copy-mode="home"]
+		.banner-stage__copy--home
+		p {
+		animation: m3e-hero-subtitle-in var(--m3e-duration-entrance) var(--m3e-easing-expressive)
+			380ms backwards;
+	}
+
+	/* ---------- 滚动驱动：首页横幅作为舞台，随滚动缩放、上移、淡出 ---------- */
+	@supports (animation-timeline: scroll()) {
+		html.motion-ready:not(.motion-reduced)
+			body[data-current-page="home"]
+			.banner-stage
+			.banner-stage__media {
+			animation: m3e-banner-scroll-media linear both;
+			animation-timeline: scroll(root block);
+			animation-range: 0 100vh;
+		}
+
+		html.motion-ready:not(.motion-reduced)
+			body[data-current-page="home"]
+			.banner-stage[data-copy-mode="home"]
+			.banner-stage__copy--home {
+			animation: m3e-hero-copy-scroll linear both;
+			animation-timeline: scroll(root block);
+			animation-range: 0 88vh;
+		}
+	}
+}
+
+/* ---------- 关键帧 ---------- */
+@keyframes m3e-entrance-rise {
+	0% {
+		opacity: 0;
+		transform: perspective(1200px) translate3d(0, 5.5rem, 0) scale(0.88) rotateX(10deg);
+		filter: blur(10px);
+	}
+	58% {
+		opacity: 1;
+		filter: blur(0);
+	}
+	100% {
+		opacity: 1;
+		transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-entrance-tilt {
+	0% {
+		opacity: 0;
+		transform: perspective(1400px) rotateX(22deg) translateY(4.5rem) scale(0.9);
+		filter: blur(8px);
+	}
+	60% {
+		opacity: 1;
+		filter: blur(0);
+	}
+	100% {
+		opacity: 1;
+		transform: perspective(1400px) rotateX(0deg) translateY(0) scale(1);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-entrance-zoom {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, 4rem, 0) scale(0.62);
+		filter: blur(16px);
+	}
+	62% {
+		opacity: 1;
+		transform: translate3d(0, 0.5rem, 0) scale(1.035);
+		filter: blur(0);
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-entrance-pop {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, 2.5rem, 0) scale(0.35) rotate(-8deg);
+		filter: blur(12px);
+	}
+	66% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1.055) rotate(1.5deg);
+		filter: blur(0);
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-entrance-left {
+	0% {
+		opacity: 0;
+		transform: translate3d(-8rem, 0, 0) rotate(-2.5deg) scale(0.92);
+		filter: blur(8px);
+	}
+	58% {
+		opacity: 1;
+		filter: blur(0);
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-entrance-right {
+	0% {
+		opacity: 0;
+		transform: translate3d(8rem, 0, 0) rotate(2.5deg) scale(0.92);
+		filter: blur(8px);
+	}
+	58% {
+		opacity: 1;
+		filter: blur(0);
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-entrance-mask {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, 2.5rem, 0);
+		clip-path: inset(0 0 100% 0);
+		filter: blur(6px);
+	}
+	55% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+		clip-path: inset(0 0 0 0);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-entrance-text {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, 3.5rem, 0) scale(0.98);
+		filter: blur(8px);
+	}
+	60% {
+		opacity: 1;
+		filter: blur(0);
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-entrance-drop {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, -5rem, 0) scale(0.96);
+		filter: blur(8px);
+	}
+	60% {
+		opacity: 1;
+		filter: blur(0);
+	}
+	100% {
+		opacity: 1;
+		transform: translate3d(0, 0, 0) scale(1);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-entrance-drift {
+	0% {
+		transform: translate3d(0, 6rem, 0) scale(0.55) rotate(-10deg);
+	}
+	68% {
+		transform: translate3d(0, -0.5rem, 0) scale(1.06) rotate(2deg);
+	}
+	100% {
+		transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+	}
+}
+
+@keyframes m3e-hero-title-in {
+	0% {
+		opacity: 0;
+		transform: scale(1.45) translateY(3rem);
+		letter-spacing: 0.12em;
+		filter: blur(18px);
+	}
+	58% {
+		opacity: 1;
+		filter: blur(0);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+		letter-spacing: 0;
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-hero-subtitle-in {
+	0% {
+		opacity: 0;
+		transform: translateY(3rem) scale(0.9);
+		filter: blur(10px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		filter: blur(0);
+	}
+}
+
+@keyframes m3e-banner-scroll-media {
+	0% {
+		transform: scale(1.02) translateY(0);
+	}
+	100% {
+		transform: scale(1.24) translateY(4%);
+	}
+}
+
+@keyframes m3e-hero-copy-scroll {
+	0% {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		filter: blur(0);
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(-7rem) scale(0.8);
+		filter: blur(10px);
+	}
+}

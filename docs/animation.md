@@ -17,6 +17,10 @@
 | `--m3e-easing-standard` | `cubic-bezier(0.2, 0, 0, 1)` | 通用 |
 | `--m3e-easing-emphasized-decelerate` | `cubic-bezier(0.05, 0.7, 0.1, 1)` | 进入/展开 |
 | `--m3e-easing-emphasized-accelerate` | `cubic-bezier(0.3, 0, 0.8, 0.15)` | 退出/收起 |
+| `--m3e-duration-entrance` | 820ms | 入场动效标准时长 |
+| `--m3e-duration-entrance-long` | 1000ms | 入场动效加长时长（tilt 等 3D 变体） |
+| `--m3e-easing-expressive` | `cubic-bezier(0.16, 1, 0.3, 1)` | 入场/大幅位移 |
+| `--m3e-easing-overshoot` | `cubic-bezier(0.34, 1.4, 0.64, 1)` | 过冲弹性 |
 
 ## 2. 动效降级（Reduce Motion）
 
@@ -69,6 +73,40 @@ enterers.forEach((el, i) => revealIn(el, { delay: i * 50 }));
 - 快速连续变更时调用方需做代际保护（旧回调在 `await` 恢复点作废），
   参见 `SideBar.astro` 的 `syncSidebarPages`。
 
+## 3.5 入场动效系统（`data-entrance`）
+
+全站组件的大幅阶段性入场，由 `src/styles/entrance.css` + `src/utils/entrance.ts` 组成：
+
+- **声明式标记**：根节点写 `data-entrance="rise|tilt|zoom|pop|left|right|mask|text|drop|drift"`，
+  可选 `data-entrance-delay="120"`（ms）显式延迟；
+- **触发**：`IntersectionObserver`（`rootMargin: 0px 0px -8% 0px`）观察，进入视口写入
+  `data-entrance-state="entered"` 并设置 `--entrance-delay`；状态用 data 属性记录，
+  避免 Svelte hydration 重写 class 丢失；
+- **阶段式级联**：同批进入的元素按 DOM 顺序 70ms 递增（`STAGGER_MS`，最多 8 级），
+  显式 delay 优先；
+- **变体幅度**（初始态）：`rise`（+5.5rem 下移、scale 0.88、rotateX 10°、blur 10px）、
+  `tilt`（rotateX 22°）、`zoom`（scale 0.62、blur 16px）、`pop`（scale 0.35、rotate -8°）、
+  `left/right`（∓8rem 横移、rotate、scale 0.92）、`mask`（clip-path 自上而下揭开）、
+  `text`（+3.5rem、blur 8px）、`drop`（-5rem 自上而下，导航栏用）、
+  `drift`（只位移缩放、不控制 opacity，留给自带低透明度装饰，如 404 水印）；
+- **Markdown 自动分块**：`.custom-md[data-markdown-entrance]` 的直接子块运行时自动分配
+  `mask`（标题）/`rise`（pre/figure/table/div/blockquote）/`text`（其余）；
+- **滚动驱动**：支持 `animation-timeline: scroll()` 的浏览器上，首页 Banner 媒体随滚动
+  放大至 1.24（`m3e-banner-scroll-media`），Banner 文案上移缩小模糊淡出
+  （`m3e-hero-copy-scroll`，0→88vh）；
+- **降级**：`html.motion-ready` 由 Layout 头部内联脚本在非 reduced 时添加（2s 内运行时
+  未接管自动移除，保证无 JS / 脚本异常时内容直接可见）；系统/站点 Reduce Motion 不加
+  隐藏态并立即 `revealNow`；关键帧只动 opacity/transform/filter/clip-path，结束
+  `backwards` 释放，不占用 hover transform；
+- **跳滚补漏**：快速滚动（键盘 End、拖滚动条）可能让中间元素从未与视口相交，滚动帧
+  补一次位置检查（`flushScrollCheck`），凡已滚过视口上沿或正在视口内的元素按 DOM
+  顺序立即入场，保证内容永不因跳滚而丢失；
+- **Swup / 过滤重建**：MutationObserver + `swup:content:replace` / `swup:page:view`
+  重扫新增节点，Svelte 过滤/分页重建的元素同样入场。
+
+适用：卡片、区块标题、侧栏 widget、文章页各分节、Markdown 正文块、页脚。
+新增页面区块时优先复用该系统，不要再手写一次性入场 keyframes。
+
 ## 4. 性能约定
 
 - 优先 CSS transition / WAAPI，避免逐帧 `requestAnimationFrame` 手写补间；
@@ -92,5 +130,10 @@ enterers.forEach((el, i) => revealIn(el, { delay: i * 50 }));
 - **侧栏 pages 过滤**（集合变更原语，经 swup 导航触发）：首页↔文章页双向导航后
   stats 包装层 hidden 切换正确、留存 widget 保持可见；Reduce Motion 走瞬切路径。
   swup 触发时机不可控，不做动画中间值采样（避免 flake），锁定终态。
+- **入场动效（`data-entrance`）**：首屏元素进入视口后播 `m3e-entrance-*` 动画
+  （中间帧 opacity/transform 为中间值）；同批元素按 DOM 顺序 70ms 级联
+  （`--entrance-delay` 递增）；动画结束回到终态可见；键盘 End 跳滚到底后
+  无可见尺寸的元素停留在隐藏态（跳滚补漏）；Reduce Motion 下全部元素立即
+  可见且无动画。
 
 新增动效组件时，在此文件追加对应场景。

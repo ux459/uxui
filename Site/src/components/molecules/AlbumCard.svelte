@@ -8,7 +8,7 @@ import type { AlbumIndexItem } from "@/types/album";
 let { album }: { album: AlbumIndexItem } = $props();
 </script>
 
-<article class="album-card">
+<article class="album-card" data-entrance="zoom">
 	<a class="album-card__link m3-state-layer" href={url(`/albums/${album.id}/`)} aria-label={album.title}>
 		<div class="album-card__cover">
 			{#if album.cover}

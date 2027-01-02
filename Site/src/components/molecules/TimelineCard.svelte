@@ -2,19 +2,19 @@
 import Icon from "@components/atoms/display/Icon.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { reveal } from "@utils/motion";
 import type { TimelineItem } from "@/types/timelineConfig";
 
 let {
 	item,
 	categoryLabel = "",
 	categoryIcon = "",
-	delay = 0,
+	entrance = "left",
 }: {
 	item: TimelineItem;
 	categoryLabel?: string;
 	categoryIcon?: string;
-	delay?: number;
+	/** 入场方向：left / right（由列表按序号交替传入） */
+	entrance?: string;
 } = $props();
 
 const markerIcon = $derived(
@@ -24,8 +24,7 @@ const markerIcon = $derived(
 
 <article
 	class={`timeline-card ${item.featured ? "timeline-card--featured" : ""}`}
-	data-ssr-shown={typeof document === "undefined" ? "" : undefined}
-	use:reveal={{ delay }}
+	data-entrance={entrance}
 >
 	<div class="timeline-card__meta">
 		<span class="timeline-card__date">{item.date}</span>

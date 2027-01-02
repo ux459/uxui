@@ -4,10 +4,9 @@
 import Icon from "@components/atoms/display/Icon.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { reveal } from "@utils/motion";
 import type { SkillItem, SkillLevel } from "@/types/skillsConfig";
 
-let { skill, delay = 0 }: { skill: SkillItem; delay?: number } = $props();
+let { skill }: { skill: SkillItem } = $props();
 
 const levelMeta: Record<SkillLevel, { value: number; key: I18nKey }> = {
 	beginner: { value: 1, key: I18nKey.skillLevelBeginner },
@@ -21,7 +20,7 @@ const levelLabel = $derived(i18n(meta.key));
 const fallback = $derived((skill.name.charAt(0) || "?").toUpperCase());
 </script>
 
-<article class="skill-card" data-level={skill.level} data-ssr-shown={typeof document === "undefined" ? "" : undefined} use:reveal={{ delay }}>
+<article class="skill-card" data-level={skill.level} data-entrance="pop">
 	<div class="skill-card__header">
 		<span class="skill-card__icon" aria-hidden="true">
 			{#if skill.icon}

@@ -20,6 +20,7 @@
 
 @import "overlayscrollbars/overlayscrollbars.css" layer(base);
 @import "./transition.css" layer(components);
+@import "./entrance.css" layer(components);
 @import "./scrollbar.css" layer(components);
 @import "./markdown.css" layer(components);
 /* Typography emits prose heading metrics in the utilities layer. Keep this

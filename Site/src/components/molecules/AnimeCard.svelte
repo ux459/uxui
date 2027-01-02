@@ -6,11 +6,10 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { ANIME_STATUS_META } from "@utils/anime/status";
 import { imageFeedback } from "@utils/image-feedback";
-import { reveal } from "@utils/motion";
 import { url } from "@utils/url-utils";
 import type { AnimeItem } from "@/data/anime";
 
-let { anime, delay = 0 }: { anime: AnimeItem; delay?: number } = $props();
+let { anime }: { anime: AnimeItem } = $props();
 
 const statusMeta = $derived(ANIME_STATUS_META[anime.status]);
 const isWatching = $derived(
@@ -29,9 +28,8 @@ const metaLine = $derived(
 <article
 	class="anime-card"
 	data-status={anime.status}
-	data-ssr-shown={typeof document === "undefined" ? "" : undefined}
+	data-entrance="zoom"
 	style={`--anime-status-bg: ${statusMeta.containerColor}; --anime-status-fg: ${statusMeta.onContainerColor};`}
-	use:reveal={{ delay }}
 >
 	{#snippet coverContent()}
 		{#if anime.cover}

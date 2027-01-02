@@ -24,6 +24,10 @@ let {
 	color,
 	radius = "",
 	id = undefined,
+	/** 入场动效变体（rise/tilt/zoom/pop/left/right/mask/text），省略不参与 */
+	entrance = "",
+	/** 入场延迟 ms（省略则交由运行时按批次级联） */
+	entranceDelay = undefined,
 	class: className = "",
 	children,
 }: {
@@ -43,6 +47,10 @@ let {
 	radius?: string;
 	/** 根元素 id 透传（供 CSS 选择器 / 锚点引用） */
 	id?: string;
+	/** 入场动效变体（见 utils/entrance.ts） */
+	entrance?: string;
+	/** 入场延迟 ms */
+	entranceDelay?: number;
 	class?: string;
 	children?: import("svelte").Snippet;
 } = $props();
@@ -71,6 +79,8 @@ const styleVars = [
         class="m3-card m3-card--{variant} m3-card--interactive {className}"
         class:m3-card--disabled={!enabled}
         style={styleVars || undefined}
+        data-entrance={entrance || undefined}
+        data-entrance-delay={entranceDelay}
     >
         {@render children?.()}
     </a>
@@ -82,6 +92,8 @@ const styleVars = [
         onclick={onClick}
         disabled={!enabled}
         style={styleVars || undefined}
+        data-entrance={entrance || undefined}
+        data-entrance-delay={entranceDelay}
     >
         {@render children?.()}
     </button>
@@ -90,6 +102,8 @@ const styleVars = [
         id={id}
         class="m3-card m3-card--{variant} {className}"
         style={styleVars || undefined}
+        data-entrance={entrance || undefined}
+        data-entrance-delay={entranceDelay}
     >
         {@render children?.()}
     </div>

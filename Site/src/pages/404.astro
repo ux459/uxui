@@ -14,14 +14,14 @@ import { url } from "@utils/url-utils";
 	description={i18n(I18nKey.notFoundDescription)}
 	page="notFound"
 >
-	<Card color="var(--card-bg)" radius="l" class="not-found-card px-6 py-8 md:px-10 md:py-12 relative overflow-hidden">
+	<Card color="var(--card-bg)" radius="l" class="not-found-card px-6 py-8 md:px-10 md:py-12 relative overflow-hidden" entrance="tilt">
 		<!-- 水印背景装饰：大号轻量 404 -->
-		<div class="not-found-watermark" aria-hidden="true">
+		<div class="not-found-watermark" aria-hidden="true" data-entrance="drift" data-entrance-delay="140">
 			<span>404</span>
 		</div>
 
 		<div class="relative z-10 flex flex-col items-center text-center">
-			<div class="not-found-badge mb-6" aria-hidden="true">
+			<div class="not-found-badge mb-6" aria-hidden="true" data-entrance="pop" data-entrance-delay="220">
 				<Icon icon="material-symbols:sentiment-very-dissatisfied-rounded" class="text-4xl text-[var(--primary)]" />
 			</div>
 
@@ -29,10 +29,11 @@ import { url } from "@utils/url-utils";
 				title={i18n(I18nKey.notFoundTitle)}
 				subtitle={i18n(I18nKey.notFoundDescription)}
 				align="center"
+				entranceDelay={280}
 				class="max-w-xl mx-auto"
 			/>
 
-			<div class="flex flex-wrap justify-center items-center gap-3">
+			<div class="flex flex-wrap justify-center items-center gap-3" data-entrance="rise" data-entrance-delay="380">
 				<Button href={url("/")} variant="filled" size="small" ariaLabel={i18n(I18nKey.backToHome)}>
 					<span class="inline-flex items-center gap-2">
 						<Icon icon="material-symbols:home-rounded" class="text-lg" aria-hidden="true" />

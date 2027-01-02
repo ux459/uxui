@@ -29,7 +29,7 @@ let {
 } = $props();
 </script>
 
-<div class="collection-filters">
+<div class="collection-filters" data-entrance="left" data-entrance-delay="180">
 	{#if showSearch || children}
 		<div class="collection-filters__top">
 			{#if showSearch}

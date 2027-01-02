@@ -249,6 +249,19 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 			if (readPreference('mc-motion') === 'reduced') {
 				document.documentElement.classList.add('motion-reduced');
 			}
+			// 入场动效：仅当未被减少动效拦截时启用初始隐藏态；
+			// 运行时若 2s 内未接管则自动回退显示，避免脚本异常时内容不可见。
+			if (
+				!document.documentElement.classList.contains('motion-reduced') &&
+				!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+			) {
+				document.documentElement.classList.add('motion-ready');
+				window.setTimeout(function () {
+					if (!window.__uxuiEntranceReady) {
+						document.documentElement.classList.remove('motion-ready');
+					}
+				}, 2000);
+			}
 			const storedWallpaperMode = readPreference('wallpaper-mode');
 			const wallpaperMode = storedWallpaperMode === 'banner' || storedWallpaperMode === 'none'
 				? storedWallpaperMode
@@ -361,6 +374,7 @@ import { initLastUpdatedNotices } from "../utils/last-updated-notice";
 import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
 import { WALLPAPER_MODE_CHANGE_EVENT, BANNER_HEIGHT, BANNER_HEIGHT_EXTEND } from "../constants/constants";
 import { copyPageLink } from "../utils/copy-page-link";
+import { bindEntrance } from "../utils/entrance";
 
 function setClickOutsideToClose(panel: string, ignores: string[]) {
 	document.addEventListener('click', event => {
@@ -401,6 +415,7 @@ function init() {
 	initPageScrollbars();
 }
 init();
+bindEntrance();
 initLastUpdatedNotices();
 
 document.addEventListener("click", async (event) => {

@@ -16,6 +16,7 @@ const host = $derived.by(() => {
 
 <a
 	class="friend-card m3-state-layer"
+	data-entrance="pop"
 	href={friend.siteurl}
 	target="_blank"
 	rel="noopener noreferrer"

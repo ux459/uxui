@@ -10,9 +10,11 @@ interface Props {
 	context: CommentContext;
 	postCommentEnabled?: boolean;
 	class?: string;
+	/** 入场动效变体；省略不参与 */
+	entrance?: string;
 }
 
-const { context, postCommentEnabled = true, class: className } = Astro.props;
+const { context, postCommentEnabled = true, class: className, entrance } = Astro.props;
 const options = resolveCommentOptions(commentConfig);
 
 if (!options || !postCommentEnabled) {
@@ -40,6 +42,7 @@ const Waline =
 	aria-labelledby="comments-title"
 	class:list={["comment-section w-full mb-4", className]}
 	data-comment-section
+	data-entrance={entrance || undefined}
 >
 	<Card color="var(--card-bg)" radius="l" class="p-6 md:p-8 w-full relative">
 		<div class="flex items-center gap-3 mb-6 relative">

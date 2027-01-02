@@ -28,7 +28,11 @@ interface Props {
 	image: string;
 	description: string;
 	draft: boolean;
-	style: string;
+	style?: string;
+	/** 入场动效变体（rise/tilt/zoom/pop/left/right/mask/text） */
+	entrance?: string;
+	/** 入场延迟 ms */
+	entranceDelay?: number;
 }
 const {
 	entry,
@@ -42,6 +46,8 @@ const {
 	image,
 	description,
 	style,
+	entrance,
+	entranceDelay,
 } = Astro.props;
 const className = Astro.props.class;
 
@@ -151,4 +157,6 @@ const excerpt =
 	category={categoryLink}
 	tags={tagLinks}
 	wordCount={wordCount}
+	entrance={entrance}
+	entranceDelay={entranceDelay}
 />

@@ -26,6 +26,7 @@ let {
 	coverSelector = "#post-cover img",
 	avatarUrl = "",
 	class: className = "",
+	entrance = "",
 }: {
 	options: ArticleShareOptions;
 	title: string;
@@ -37,6 +38,8 @@ let {
 	coverSelector?: string;
 	avatarUrl?: string;
 	class?: string;
+	/** 入场动效变体；省略不参与 */
+	entrance?: string;
 } = $props();
 
 let shareDialogOpen = $state(false);
@@ -213,6 +216,7 @@ function downloadPoster() {
 <section
 	class={`article-share ${className}`}
 	data-article-share
+	data-entrance={entrance || undefined}
 	aria-labelledby="article-share-title"
 >
 	<div class="article-share__content">

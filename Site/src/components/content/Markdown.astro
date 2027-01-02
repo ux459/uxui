@@ -8,7 +8,7 @@ interface Props {
 const className = Astro.props.class;
 const indexable = Astro.props.indexable ?? true;
 ---
-<div data-pagefind-body={indexable ? true : undefined} class={`prose dark:prose-invert prose-base !max-w-none custom-md markdown-content ${className}`}>
+<div data-pagefind-body={indexable ? true : undefined} data-markdown-entrance class={`prose dark:prose-invert prose-base !max-w-none custom-md markdown-content ${className}`}>
 	<slot />
 </div>
 

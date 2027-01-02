@@ -33,7 +33,7 @@ const posts = allPosts.slice(0, 6);
 
 <div class="feed-guide w-full">
 	<!-- Hero Card -->
-	<Card color="var(--card-bg)" radius="l" class="p-6 md:p-8 mb-4 onload-animation">
+	<Card color="var(--card-bg)" radius="l" class="p-6 md:p-8 mb-4" entrance="mask">
 		<div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
 			<div class="flex items-center justify-center w-14 h-14 rounded-[var(--shape-corner-m)] bg-[var(--primary)] text-[var(--on-primary)] shrink-0 shadow-[var(--m3e-elevation-1)]">
 				<Icon icon={isRss ? "material-symbols:rss-feed-rounded" : "material-symbols:cell-tower-rounded"} class="text-3xl" />
@@ -49,7 +49,7 @@ const posts = allPosts.slice(0, 6);
 	</Card>
 
 	<!-- Feed URL & Action Card -->
-	<Card color="var(--card-bg)" radius="l" class="p-6 mb-4 onload-animation">
+	<Card color="var(--card-bg)" radius="l" class="p-6 mb-4" entrance="rise">
 		<div class="flex items-center gap-2 mb-2">
 			<Icon icon="material-symbols:link-rounded" class="text-xl text-[var(--primary)]" />
 			<h2 class="text-lg font-bold text-[var(--on-surface)]">{i18n(I18nKey.feedLink)}</h2>
@@ -91,7 +91,7 @@ const posts = allPosts.slice(0, 6);
 	</Card>
 
 	<!-- Recommendations Card -->
-	<Card color="var(--card-bg)" radius="l" class="p-6 mb-4 onload-animation">
+	<Card color="var(--card-bg)" radius="l" class="p-6 mb-4" entrance="tilt">
 		<div class="flex items-center gap-2 mb-3">
 			<Icon icon="material-symbols:help-outline-rounded" class="text-xl text-[var(--primary)]" />
 			<h2 class="text-lg font-bold text-[var(--on-surface)]">{i18n(I18nKey.feedHowToUse)}</h2>
@@ -119,7 +119,7 @@ const posts = allPosts.slice(0, 6);
 	</Card>
 
 	<!-- Recent Posts Preview Card -->
-	<Card color="var(--card-bg)" radius="l" class="p-6 mb-4 onload-animation">
+	<Card color="var(--card-bg)" radius="l" class="p-6 mb-4" entrance="pop">
 		<div class="flex items-center gap-2 mb-4">
 			<Icon icon="material-symbols:article-outline-rounded" class="text-xl text-[var(--primary)]" />
 			<h2 class="text-lg font-bold text-[var(--on-surface)]">{i18n(I18nKey.feedRecentPosts)}</h2>

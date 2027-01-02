@@ -73,7 +73,6 @@ export function generatePrimarySidebarClasses(
 		"lg:row-end-2",
 		"lg:col-span-1",
 		"lg:max-w-[var(--sidebar-width)]",
-		"onload-animation",
 	];
 	if (config.side === "left") {
 		base.push("lg:col-start-1");
@@ -99,7 +98,6 @@ export function generateSecondarySidebarClasses(
 		"xl:row-end-2",
 		"xl:col-span-1",
 		"xl:max-w-[var(--sidebar-width)]",
-		"onload-animation",
 	];
 	base.push(config.side === "left" ? "xl:col-start-3" : "xl:col-start-1");
 	return base.join(" ");

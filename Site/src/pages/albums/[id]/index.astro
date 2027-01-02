@@ -49,7 +49,7 @@ if (resolvedAlbum.password) {
 >
 	{resolvedAlbum.hidden && <meta slot="head" name="robots" content="noindex" />}
 	<section class="album-detail">
-		<Card color="var(--card-bg)" radius="l">
+		<Card color="var(--card-bg)" radius="l" entrance="tilt">
 			<header class="album-detail__header">
 				<div class="album-detail__info">
 					<Button
@@ -86,7 +86,7 @@ if (resolvedAlbum.password) {
 					)}
 				</div>
 				{resolvedAlbum.cover && (
-					<img class="album-detail__cover" src={url(resolvedAlbum.cover)} alt="" decoding="async" referrerpolicy="no-referrer" />
+					<img class="album-detail__cover" src={url(resolvedAlbum.cover)} alt="" decoding="async" referrerpolicy="no-referrer" data-entrance="zoom" data-entrance-delay="240" />
 				)}
 			</header>
 		</Card>

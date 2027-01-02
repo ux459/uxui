@@ -6,9 +6,6 @@ import PostCard from "./PostCard.astro";
 
 const { page } = Astro.props;
 
-let delay = 0;
-const interval = 50;
-
 const { mode, cover, cardWidth } = postListConfig.layout;
 ---
 
@@ -26,7 +23,7 @@ const { mode, cover, cardWidth } = postListConfig.layout;
         data-layout-mode={mode}
         style={`--post-card-min: ${POST_CARD_MIN_WIDTH[cardWidth]};`}
     >
-        {page.data.map((entry: CollectionEntry<"posts">) => (
+        {page.data.map((entry: CollectionEntry<"posts">, index: number) => (
             <PostCard
                 entry={entry}
                 title={entry.data.title}
@@ -39,8 +36,7 @@ const { mode, cover, cardWidth } = postListConfig.layout;
                 image={entry.data.image}
                 description={entry.data.description}
                 draft={entry.data.draft}
-                class:list="onload-animation"
-                style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
+                entrance={index % 2 === 0 ? "left" : "right"}
             ></PostCard>
         ))}
     </div>

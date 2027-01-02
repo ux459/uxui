@@ -36,14 +36,16 @@ $effect(() => {
 	<!-- 解密后的正文渲染容器：继承站点标准 Markdown 样式与动效 -->
 	<div
 		bind:this={containerElement}
-		class="prose dark:prose-invert prose-base !max-w-none custom-md markdown-content mb-6 onload-animation"
+		class="prose dark:prose-invert prose-base !max-w-none custom-md markdown-content mb-6"
+		data-entrance="text"
 	>
 		<!-- biome-ignore lint/security/noDangerouslySetInnerHtml: Decrypted HTML from authenticated Web Crypto AES-GCM -->
 		{@html content}
 	</div>
 {:else}
 	<!-- 未解锁状态：呈现通用的 M3E PasswordGate 门控 -->
-	<div class="protected-post-gate mb-6 onload-animation">
+	<div class="protected-post-gate mb-6"
+		data-entrance="zoom">
 		<PasswordGate
 			{payload}
 			{scope}

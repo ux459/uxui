@@ -94,7 +94,7 @@ onMount(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="games-section px-3 py-4 sm:px-8 sm:py-6">
+<Card color="var(--card-bg)" radius="l" class="games-section px-3 py-4 sm:px-8 sm:py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:sports-esports-outline-rounded"
 		{title}
@@ -115,8 +115,8 @@ onMount(() => {
 	{#if filteredItems.length > 0}
 		{#key `${selectedCategory}|${query}`}
 			<div class="games-section__grid">
-				{#each filteredItems as game, index (game.id)}
-					<GameCard {game} delay={Math.min(index, 7) * 45} />
+				{#each filteredItems as game (game.id)}
+					<GameCard {game} />
 				{/each}
 			</div>
 		{/key}

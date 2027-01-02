@@ -3,10 +3,9 @@ import Button from "@components/atoms/action/Button.svelte";
 import Icon from "@components/atoms/display/Icon.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { reveal } from "@utils/motion";
 import type { GameItem, GameStatus } from "@/types/gamesConfig";
 
-let { game, delay = 0 }: { game: GameItem; delay?: number } = $props();
+let { game }: { game: GameItem } = $props();
 
 let coverFailed = $state(false);
 
@@ -36,8 +35,7 @@ const showCover = $derived(Boolean(game.cover) && !coverFailed);
 <article
 	class={`collection-card game-card ${showCover ? "game-card--with-cover" : "game-card--no-cover"} ${game.featured ? "game-card--featured" : ""}`}
 	data-game={game.id}
-	data-ssr-shown={typeof document === "undefined" ? "" : undefined}
-	use:reveal={{ delay }}
+	data-entrance="tilt"
 >
 	<div class="game-card__banner collection-card__media">
 		{#if showCover}

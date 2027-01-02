@@ -110,7 +110,7 @@ $effect(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="devices-section px-3 py-4 sm:px-8 sm:py-6">
+<Card color="var(--card-bg)" radius="l" class="devices-section px-3 py-4 sm:px-8 sm:py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:devices-rounded"
 		{title}
@@ -131,8 +131,8 @@ $effect(() => {
 	{#if filteredItems.length > 0}
 		{#key `${selectedCategory}|${query}`}
 			<div class="devices-section__grid" bind:this={gridEl}>
-				{#each filteredItems as device, index (device.id)}
-					<DeviceCard {device} delay={Math.min(index, 7) * 45} />
+				{#each filteredItems as device (device.id)}
+					<DeviceCard {device} />
 				{/each}
 			</div>
 		{/key}

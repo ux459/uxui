@@ -35,6 +35,10 @@ interface Props {
 	wordCount?: string;
 	class?: string;
 	style?: string;
+	/** 入场动效变体（rise/tilt/zoom/pop/left/right/mask/text） */
+	entrance?: string;
+	/** 入场延迟 ms */
+	entranceDelay?: number;
 }
 
 const {
@@ -57,6 +61,8 @@ const {
 	wordCount,
 	class: className,
 	style,
+	entrance,
+	entranceDelay,
 } = Astro.props;
 
 const hasCover = !!image;
@@ -74,6 +80,8 @@ const titleLabel =
 <article
 	class:list={["m3-blog-postcard", { "m3-blog-postcard--cover": hasCover }, className]}
 	style={style}
+	data-entrance={entrance || undefined}
+	data-entrance-delay={entranceDelay}
 >
 	<div class="m3-blog-postcard__body">
 		<a

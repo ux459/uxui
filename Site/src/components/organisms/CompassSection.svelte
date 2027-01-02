@@ -104,7 +104,7 @@ onMount(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="compass-section px-3 py-4 sm:px-8 sm:py-6">
+<Card color="var(--card-bg)" radius="l" class="compass-section px-3 py-4 sm:px-8 sm:py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:explore-rounded"
 		{title}
@@ -127,8 +127,8 @@ onMount(() => {
 				<section class="compass-shelf" data-shelf={shelf.key}>
 					<SectionTitle title={shelf.name} subtitle={shelf.blurb} icon={shelf.icon} />
 					<div class="compass-shelf__grid">
-						{#each shelf.entries as entry, i (entry.href)}
-							<CompassTile {entry} delay={Math.min(i, 7) * 45} />
+						{#each shelf.entries as entry (entry.href)}
+							<CompassTile {entry} />
 						{/each}
 					</div>
 				</section>

@@ -88,6 +88,7 @@ function ratio(photo: AlbumPhoto): string {
 			<button
 				type="button"
 					class="album-gallery__item"
+					data-entrance="zoom"
 					style={`--album-photo-ratio: ${ratio(photo)}`}
 					aria-label={`${i18n(I18nKey.openImage)} ${index + 1}${photo.alt ? `: ${photo.alt}` : ""}`}
 						onclick={(event) => openPhoto(event, photo)}

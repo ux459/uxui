@@ -8,7 +8,6 @@ import PageHeader from "@components/molecules/PageHeader.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { createListHistory } from "@utils/list-history";
-import { reveal } from "@utils/motion";
 import { normalizePage, normalizePageSize } from "@utils/pagination";
 import { onMount } from "svelte";
 import type { FriendItem } from "@/data/friends";
@@ -109,7 +108,7 @@ onMount(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="friend-section px-3 py-4 sm:px-8 sm:py-6">
+<Card color="var(--card-bg)" radius="l" class="friend-section px-3 py-4 sm:px-8 sm:py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:handshake-outline-rounded"
 		{title}
@@ -130,7 +129,7 @@ onMount(() => {
 
 	{#if visibleItems.length > 0}
 		{#key JSON.stringify([query, selectedTag, currentPage])}
-			<div class="friend-section__list" data-ssr-shown={typeof document === "undefined" ? "" : undefined} use:reveal>
+			<div class="friend-section__list">
 				{#each visibleItems as friend (friend.id)}
 					<FriendCard {friend} />
 				{/each}

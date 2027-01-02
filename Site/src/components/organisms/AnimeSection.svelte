@@ -175,7 +175,7 @@ onMount(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="anime-section px-8 py-6">
+<Card color="var(--card-bg)" radius="l" class="anime-section px-8 py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:live-tv-outline-rounded"
 		{title}
@@ -205,8 +205,8 @@ onMount(() => {
 	{#if visibleItems.length > 0}
 		{#key JSON.stringify([query, selectedStatus, currentPage])}
 			<div class="anime-list {LIST_MODE_CLASS[listMode]}" bind:this={listEl}>
-				{#each visibleItems as anime, i (animeKey(anime))}
-					<AnimeCard {anime} delay={Math.min(i, 3) * 25} />
+				{#each visibleItems as anime (animeKey(anime))}
+					<AnimeCard {anime} />
 				{/each}
 			</div>
 		{/key}

@@ -12,9 +12,11 @@ interface Props {
 	date: Date;
 	minimumAgeDays: number;
 	class?: string;
+	/** 入场动效变体；省略不参与 */
+	entrance?: string;
 }
 
-const { date, minimumAgeDays, class: className = "" } = Astro.props;
+const { date, minimumAgeDays, class: className = "", entrance } = Astro.props;
 const normalizedMinimumAgeDays = normalizeMinimumAgeDays(minimumAgeDays);
 const state = resolveLastUpdatedNoticeState(date, normalizedMinimumAgeDays);
 const formattedDate = formatDateToYYYYMMDD(date);
@@ -29,6 +31,7 @@ const messageParts = i18n(I18nKey.lastUpdatedNotice).split(
 	data-last-updated-notice
 	data-last-updated-date={date.toISOString()}
 	data-minimum-age-days={normalizedMinimumAgeDays}
+	data-entrance={entrance || undefined}
 	hidden={!state.visible}
 >
 	<span class="last-updated-notice__icon" aria-hidden="true">

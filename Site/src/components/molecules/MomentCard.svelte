@@ -12,7 +12,6 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import type { MomentItem } from "@utils/content-utils";
 import { formatDateToYYYYMMDDHHmm } from "@utils/date-utils";
-import { reveal } from "@utils/motion";
 import type { Snippet } from "svelte";
 
 export type MomentAuthor = {
@@ -27,14 +26,11 @@ export type MomentAuthor = {
 let {
 	moment,
 	author,
-	/** stagger 入场延迟 ms（由列表传入：第 i 项 i × step） */
-	delay = 0,
 	class: className = "",
 	children,
 }: {
 	moment: MomentItem;
 	author: MomentAuthor;
-	delay?: number;
 	class?: string;
 	children?: Snippet;
 } = $props();
@@ -43,7 +39,7 @@ const publishedAt = $derived(new Date(moment.published));
 const timeText = $derived(formatDateToYYYYMMDDHHmm(publishedAt));
 </script>
 
-<article class="moment-card {className}" class:moment-card--pinned={moment.pinned} id="moment-{moment.id}" data-ssr-shown={typeof document === "undefined" ? "" : undefined} use:reveal={{ delay }}>
+<article class="moment-card {className}" class:moment-card--pinned={moment.pinned} id="moment-{moment.id}" data-entrance="rise">
 	<header class="moment-card__header">
 		<div class="moment-card__identity">
 			<a class="moment-card__author" href={author.url}>

@@ -35,7 +35,7 @@ const {
 } = Astro.props;
 ---
 
-<footer class:list={["m3-blog-footer", className]}>
+<footer class:list={["m3-blog-footer", className]} data-entrance="rise">
 	<div class="m3-blog-footer__divider" aria-hidden="true" />
 	<div class="m3-blog-footer__inner">
 		{customHtml && <div class="m3-blog-footer__custom" set:html={customHtml} />}

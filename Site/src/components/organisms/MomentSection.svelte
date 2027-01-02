@@ -172,7 +172,7 @@ onMount(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="moment-section px-3 py-4 sm:px-8 sm:py-6">
+<Card color="var(--card-bg)" radius="l" class="moment-section px-3 py-4 sm:px-8 sm:py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:auto-awesome-outline-rounded"
 		{title}
@@ -196,11 +196,11 @@ onMount(() => {
 	{:else if visibleMoments.length > 0}
 		{#key `${query}|${selectedTag}`}
 			<div class="moment-section__list">
-				{#each visibleMoments as moment, i (moment.id)}
+				{#each visibleMoments as moment (moment.id)}
 					{#if moment.encrypted}
-						<ProtectedMoment {moment} {author} delay={Math.min(i, 7) * 45} />
+						<ProtectedMoment {moment} {author} />
 					{:else}
-						<MomentCard {moment} {author} delay={Math.min(i, 7) * 45} />
+						<MomentCard {moment} {author} />
 					{/if}
 				{/each}
 			</div>

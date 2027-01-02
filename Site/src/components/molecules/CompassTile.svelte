@@ -1,13 +1,8 @@
 <script lang="ts">
 import Icon from "@components/atoms/display/Icon.svelte";
-import { reveal } from "@utils/motion";
 import type { CompassEntry } from "@/data/compass";
 
-let {
-	entry,
-	/** stagger 入场延迟 ms（由分组传入：第 i 项 i × step） */
-	delay = 0,
-}: { entry: CompassEntry; delay?: number } = $props();
+let { entry }: { entry: CompassEntry } = $props();
 
 /** 图片 URL 加载失败 → 降级首字母块 */
 let imgFailed = $state(false);
@@ -37,7 +32,7 @@ const host = $derived.by(() => {
 });
 </script>
 
-<article class="compass-tile" data-ssr-shown={typeof document === "undefined" ? "" : undefined} use:reveal={{ delay }}>
+<article class="compass-tile" data-entrance="pop">
 	<a
 		class="compass-tile__link m3-state-layer"
 		href={entry.href}

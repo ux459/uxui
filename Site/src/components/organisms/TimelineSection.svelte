@@ -49,7 +49,7 @@ const filteredItems = $derived(
 );
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="timeline-section px-3 py-4 sm:px-8 sm:py-6">
+<Card color="var(--card-bg)" radius="l" class="timeline-section px-3 py-4 sm:px-8 sm:py-6" entrance="tilt">
 	<PageHeader
 		icon="material-symbols:timeline-rounded"
 		{title}
@@ -82,7 +82,7 @@ const filteredItems = $derived(
 					{item}
 					categoryLabel={cat?.label}
 					categoryIcon={cat?.icon}
-					delay={Math.min(index, 7) * 45}
+					entrance={index % 2 === 0 ? "left" : "right"}
 				/>
 			{/each}
 		</div>
