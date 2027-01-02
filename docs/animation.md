@@ -86,7 +86,8 @@ enterers.forEach((el, i) => revealIn(el, { delay: i * 50 }));
   显式 delay 优先；
 - **变体幅度**（初始态）：`rise`（+5.5rem 下移、scale 0.88、rotateX 10°、blur 10px）、
   `tilt`（rotateX 22°）、`zoom`（scale 0.62、blur 16px）、`pop`（scale 0.35、rotate -8°）、
-  `left/right`（∓8rem 横移、rotate、scale 0.92）、`mask`（clip-path 自上而下揭开）、
+  `left/right`（∓8rem 横移、rotate、scale 0.92；窄屏 ≤767px 自动改为 +4.5rem 竖向落位、
+  ±5° 旋转、scale 0.85，避免整宽卡片横移把移动端布局视口撑宽）、`mask`（clip-path 自上而下揭开）、
   `text`（+3.5rem、blur 8px）、`drop`（-5rem 自上而下，导航栏用）、
   `drift`（只位移缩放、不控制 opacity，留给自带低透明度装饰，如 404 水印）；
 - **Markdown 自动分块**：`.custom-md[data-markdown-entrance]` 的直接子块运行时自动分配
@@ -98,6 +99,8 @@ enterers.forEach((el, i) => revealIn(el, { delay: i * 50 }));
   未接管自动移除；慢网络下运行时接管后仍会重新挂上 `motion-ready` 并正常播放入场，保证无 JS / 脚本异常时内容直接可见）；系统/站点 Reduce Motion 不加
   隐藏态并立即 `revealNow`；关键帧只动 opacity/transform/filter/clip-path，结束
   `backwards` 释放，不占用 hover transform；
+- **横向溢出防护**：`html, body { overflow-x: clip }`，入场横向位移/旋转/滚动缩放不会产生
+  可滚动横向溢出，移动端不会出现整页缩小、右侧露背景条；
 - **跳滚补漏**：快速滚动（键盘 End、拖滚动条）可能让中间元素从未与视口相交，滚动帧
   补一次位置检查（`flushScrollCheck`），凡已滚过视口上沿或正在视口内的元素按 DOM
   顺序立即入场，保证内容永不因跳滚而丢失；

@@ -40,13 +40,55 @@
 		filter: blur(12px);
 	}
 
+	/* left/right：位移量走变量，窄屏改为竖向大幅落位 + 更强旋转，
+	   避免整宽卡片横向滑入时把移动端布局视口撑宽（右侧露出背景条） */
+	html.motion-ready:not(.motion-reduced) [data-entrance="left"] {
+		--entrance-shift-x: -8rem;
+		--entrance-shift-y: 0rem;
+		--entrance-rot: -2.5deg;
+		--entrance-scale: 0.92;
+	}
+
+	html.motion-ready:not(.motion-reduced) [data-entrance="right"] {
+		--entrance-shift-x: 8rem;
+		--entrance-shift-y: 0rem;
+		--entrance-rot: 2.5deg;
+		--entrance-scale: 0.92;
+	}
+
+	@media (max-width: 767.98px) {
+		html.motion-ready:not(.motion-reduced) [data-entrance="left"] {
+			--entrance-shift-x: 0rem;
+			--entrance-shift-y: 4.5rem;
+			--entrance-rot: -5deg;
+			--entrance-scale: 0.85;
+		}
+
+		html.motion-ready:not(.motion-reduced) [data-entrance="right"] {
+			--entrance-shift-x: 0rem;
+			--entrance-shift-y: 4.5rem;
+			--entrance-rot: 5deg;
+			--entrance-scale: 0.85;
+		}
+	}
+
 	html.motion-ready:not(.motion-reduced) [data-entrance="left"]:not([data-entrance-state="entered"]) {
-		transform: translate3d(-8rem, 0, 0) rotate(-2.5deg) scale(0.92);
+		transform: translate3d(
+				var(--entrance-shift-x, -8rem),
+				var(--entrance-shift-y, 0rem),
+				0
+			)
+			rotate(var(--entrance-rot, -2.5deg)) scale(var(--entrance-scale, 0.92));
 		filter: blur(8px);
 	}
 
 	html.motion-ready:not(.motion-reduced) [data-entrance="right"]:not([data-entrance-state="entered"]) {
-		transform: translate3d(8rem, 0, 0) rotate(2.5deg) scale(0.92);
+		transform: translate3d(
+				var(--entrance-shift-x, 8rem),
+				var(--entrance-shift-y, 0rem),
+				0
+			)
+			rotate(var(--entrance-rot, 2.5deg)) scale(var(--entrance-scale, 0.92));
 		filter: blur(8px);
 	}
 
@@ -244,7 +286,12 @@
 @keyframes m3e-entrance-left {
 	0% {
 		opacity: 0;
-		transform: translate3d(-8rem, 0, 0) rotate(-2.5deg) scale(0.92);
+		transform: translate3d(
+				var(--entrance-shift-x, -8rem),
+				var(--entrance-shift-y, 0rem),
+				0
+			)
+			rotate(var(--entrance-rot, -2.5deg)) scale(var(--entrance-scale, 0.92));
 		filter: blur(8px);
 	}
 	58% {
@@ -261,7 +308,12 @@
 @keyframes m3e-entrance-right {
 	0% {
 		opacity: 0;
-		transform: translate3d(8rem, 0, 0) rotate(2.5deg) scale(0.92);
+		transform: translate3d(
+				var(--entrance-shift-x, 8rem),
+				var(--entrance-shift-y, 0rem),
+				0
+			)
+			rotate(var(--entrance-rot, 2.5deg)) scale(var(--entrance-scale, 0.92));
 		filter: blur(8px);
 	}
 	58% {
