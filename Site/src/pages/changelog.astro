@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from "astro:content";
+import Card from "@components/atoms/display/Card.svelte";
+import Markdown from "@components/content/Markdown.astro";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getMarkdownStylesheetAssets } from "@utils/markdown-assets";
+
+const changelogPost = await getEntry("spec", "changelog");
+
+if (!changelogPost) {
+	throw new Error("Changelog page content not found");
+}
+
+const { Content, remarkPluginFrontmatter } = await render(changelogPost);
+const markdownStylesheetAssets = await getMarkdownStylesheetAssets(
+	remarkPluginFrontmatter.markdownSyntaxes,
+);
+---
+<MainGridLayout title="更新日志" description="改一笔记一笔，没更新就是没动。" page="changelog">
+    {markdownStylesheetAssets.map(({ pack, css }) => <style is:inline slot="head" data-swup-optional={pack} set:html={css}></style>)}
+    <Card color="var(--card-bg)" radius="l" class="p-6 lg:p-8 relative w-full" entrance="tilt">
+        <Markdown class="mt-2">
+            <Content />
+        </Markdown>
+    </Card>
+</MainGridLayout>

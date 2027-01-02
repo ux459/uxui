@@ -12,7 +12,7 @@ draft: false
 
 一句话：一个啥都是插件化，但是又标记严格的 Node.js 项目，发在 npm 的 `@starpak/*` 下。
 
-[starpak/spak](https://gitee.com/starpak/spak)
+::gitee{repo="starpak/spak"}
 
 ## 它由什么组成
 
@@ -45,9 +45,7 @@ draft: false
 
 `spm os` 起的是一个叫 Spak OS 的桌面壳，跑在 8008 端口。应用打成 `.app` 容器：
 
-apps/hello/spak.app.json
-
-```
+```json title="apps/hello/spak.app.json"
 {
   "id": "hello",
   "name": "Hello",
@@ -63,9 +61,7 @@ Emm，看起来也是非常”简单”好吧…
 
 模组装的是 `.spk`，自己写的门语言。`mods/http/index.spk` 里大概长这样：
 
-mods/http/index.spk
-
-```
+```plaintext title="mods/http/index.spk"
 export async fn apply(host, cfg)
   state.handle = await host.api.listenHttp(host.modToken, {
     host = (cfg ?? {}).host ?? "127.0.0.1",
@@ -88,12 +84,12 @@ Dsh还是泰豪用辣!
 
 结果挺难看，P0 有八条，比如：
 
-> P0 摘录
->
-> - 安全机制（防火墙、沙箱、权限）在真实启动路径上没接线，文档和启动横幅却写着已启用；
-> - CI 里调用的 `spm.js` 在根目录不存在，验收脚本必挂；
-> - `spm test` 固定打印「0/0 项测试通过」还不设退出码，假绿；
-> - Spak OS 的清单字段直接进 `innerHTML`，装个恶意应用就能接管桌面壳。
+:::caution[P0 摘录]
+- 安全机制（防火墙、沙箱、权限）在真实启动路径上没接线，文档和启动横幅却写着已启用；
+- CI 里调用的 `spm.js` 在根目录不存在，验收脚本必挂；
+- `spm test` 固定打印「0/0 项测试通过」还不设退出码，假绿；
+- Spak OS 的清单字段直接进 `innerHTML`，装个恶意应用就能接管桌面壳。
+:::
 
 结论一句话：文档写得比代码跑得快。这话不好听，但比让用户自己踩出来强。
 

@@ -46,6 +46,7 @@ import { AdmonitionComponent } from "../plugins/rehype-component-admonition.mjs"
 import { ArtPlayerComponent } from "../plugins/rehype-component-artplayer.mjs";
 import { AudioReaderComponent } from "../plugins/rehype-component-audio-reader.mjs";
 import { BilibiliComponent } from "../plugins/rehype-component-bilibili.mjs";
+import { GiteeCardComponent } from "../plugins/rehype-component-gitee-card.mjs";
 import { GithubCardComponent } from "../plugins/rehype-component-github-card.mjs";
 import { ImageGridComponent } from "../plugins/rehype-component-image-grid.mjs";
 import { MarkerComponent } from "../plugins/rehype-component-marker.mjs";
@@ -146,6 +147,7 @@ export const siteRehypePlugins = [
 				"code-tree": CodeTreeComponent,
 				steps: StepsComponent,
 				github: GithubCardComponent,
+				gitee: GiteeCardComponent,
 				grid: ImageGridComponent,
 				note: (x, y) => AdmonitionComponent(x, y, "note"),
 				info: (x, y) => AdmonitionComponent(x, y, "info"),

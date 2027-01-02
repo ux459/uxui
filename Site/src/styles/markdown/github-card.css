@@ -215,3 +215,14 @@ a.card-github.fetch-error {
     opacity: 0.15;
   }
 }
+
+a.card-github .gitee-logo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem var(--m3e-space-2);
+  border-radius: var(--shape-corner-full);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font: var(--m3e-type-label-medium);
+  line-height: 1.4;
+}

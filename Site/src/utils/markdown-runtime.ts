@@ -111,6 +111,13 @@ const runtimeDescriptors: MarkdownRuntimeDescriptor[] = [
 			initGithubCards(root);
 		},
 	},
+	{
+		selector: "[data-gitee-card][data-gitee-repo]",
+		initialize: async (root) => {
+			const { initGiteeCards } = await import("./gitee-cards");
+			initGiteeCards(root);
+		},
+	},
 ];
 
 /**

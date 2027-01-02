@@ -76,6 +76,9 @@ export function remarkFeatureProbes() {
 			if (node.type === "leafDirective" && node.name === "github") {
 				syntaxes.add("github-card");
 			}
+			if (node.type === "leafDirective" && node.name === "gitee") {
+				syntaxes.add("gitee-card");
+			}
 			if (
 				node.type === "leafDirective" &&
 				node.name === "acfun" &&

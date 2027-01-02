@@ -20,7 +20,7 @@ draft: false
 
 那条视频的 BGM 一响，我就知道要出事。后来搜了半天，终于找到了完整版。
 
-:::bilibili{bvid="BV1zwhy6BEh7" title="这一话，向南！" p=1 preload="auto"}
+::bilibili{bvid="BV1zwhy6BEh7" title="这一话，向南！" p=1 preload="auto"}
 
 就是这首↑
 

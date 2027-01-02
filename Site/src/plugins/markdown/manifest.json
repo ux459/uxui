@@ -95,7 +95,8 @@
 		{
 			"id": "github-card",
 			"syntaxes": [
-				"github-card"
+				"github-card",
+				"gitee-card"
 			],
 			"styles": [
 				"src/styles/markdown/github-card.css"
@@ -982,6 +983,54 @@
 			"notes": [
 				"目录名尾随 / 表示该目录初始折叠。",
 				"条目前缀 ++ 或 -- 表示新增或删除，# 后文本表示行尾注解。"
+			]
+		},
+		{
+			"id": "gitee-card",
+			"name": "Gitee Repository Card",
+			"status": "stable",
+			"category": "leaf-directive",
+			"source": "uxui",
+			"summary": "根据 owner/repo 渲染可访问的 Gitee 仓库卡片，并按需读取 Gitee API 的仓库元数据。",
+			"forms": [
+				{
+					"kind": "leaf-directive",
+					"pattern": "::gitee{repo=\"owner/repo\"}",
+					"example": "::gitee{repo=\"starpak/spak\"}"
+				}
+			],
+			"attributes": [
+				{
+					"name": "repo",
+					"required": true,
+					"values": "owner/repository",
+					"default": null
+				}
+			],
+			"implementation": [
+				"src/plugins/rehype-component-gitee-card.mjs"
+			],
+			"registeredIn": "src/utils/markdown-processor.mjs",
+			"styles": [
+				"src/styles/markdown/github-card.css"
+			],
+			"runtime": {
+				"mode": "client-enhanced",
+				"modules": [
+					"src/utils/gitee-cards.ts"
+				],
+				"network": [
+					"https://gitee.com/api/v5/repos/{owner}/{repo}",
+					"avatar_url returned by the Gitee API"
+				]
+			},
+			"docs": [],
+			"tests": [
+				"tests/plugins/markdown/leaf/gitee-card.test.mjs"
+			],
+			"notes": [
+				"SSR 始终输出可点击的 owner/repo 链接；命中语法后才动态加载元数据增强模块。",
+				"客户端读取 Gitee API 的描述、星标、分叉、许可证、语言和头像；请求失败时保留 SSR 链接。"
 			]
 		},
 		{
