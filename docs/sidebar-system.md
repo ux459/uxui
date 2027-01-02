@@ -8,7 +8,7 @@
 
 ## 手机导航抽屉与内容侧栏
 
-手机顶栏菜单打开的是 `SiteNavigationDrawer.svelte`。它与 `SideBar.astro` 分别挂在 `MainGridLayout.astro` 的持久壳中。导航沿用顶栏的 `navBarConfig.links`，不经过 widget 的 `slot`、`column` 或 `pages` 过滤。资料与底部插画的设置见[手机导航抽屉](../Site/src/config/README.md#手机导航抽屉)。
+手机顶栏菜单打开的是 `SiteNavigationDrawer.svelte`。它与 `SideBar.astro` 分别挂在 `MainGridLayout.astro` 的持久壳中。导航沿用顶栏的 `navBarConfig.links`，不经过 widget 的 `slot`、`column` 或 `pages` 过滤。资料与导航的设置见[手机导航抽屉](../Site/src/config/README.md#手机导航抽屉)。
 
 - `TopAppBar.astro` 派发 `site-drawer:toggle`。打开时焦点进入抽屉，Tab 在可用控件间循环；关闭按钮、遮罩和 Escape 都会关闭并将焦点还给触发控件。
 - 首次加载及 `swup:content:replace` 后按路由同步当前页，自动展开命中子页的分组。当前链接使用 `aria-current="page"` 和整行选中胶囊；手动收起后由组头代为显示胶囊，展开后恢复到子项。

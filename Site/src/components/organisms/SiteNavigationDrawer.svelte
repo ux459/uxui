@@ -18,8 +18,7 @@ import { url } from "@utils/url-utils";
 import { onMount, tick } from "svelte";
 import { aboutConfig, navBarConfig, profileConfig, siteConfig } from "@/config";
 
-let { avatar, illustration }: { avatar: string; illustration: string } =
-	$props();
+let { avatar }: { avatar: string } = $props();
 let visited = $state(false);
 
 let open = $state(false);
@@ -199,9 +198,6 @@ $effect(() => {
 				{/if}
 			{/each}
 		</nav>
-		{#if visited && illustration}
-			<img class="site-drawer__illustration" src={illustration} alt="" loading="lazy" onerror={(event) => ((event.currentTarget as HTMLElement).hidden = true)} />
-		{/if}
 	</div>
 </div>
 
@@ -294,15 +290,6 @@ $effect(() => {
 		margin: 0 var(--m3e-space-4)
 		border-top: 1px solid var(--outline-variant)
 		padding-block: var(--m3e-space-3)
-
-	&__illustration
-		flex: 0 1 28dvh
-		min-height: 16dvh
-		margin-top: auto
-		width: 100%
-		max-height: 28dvh
-		object-fit: contain
-		object-position: bottom
 
 	/* 一级与二级共用选中胶囊；收起后由分组头代为指示当前页。 */
 	&__item, &__group-head

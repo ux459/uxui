@@ -112,7 +112,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 | --- | --- |
 | `footerConfig.ts` | 页脚自定义 HTML 注入开关（控制是否读取并注入 `src/config/FooterConfig.html`，关闭时零开销） |
 | `siteConfig.ts` | 站点部署 URL / base 路径 / 标题标识 / 语言 / IANA 时区 / HCT 主题色 / 背景纹理系统 / 显示设置浮层开关 / 横幅 / TOC 深度 / 进度条 / favicon（含 `getDefaultStyle` / `getDefaultSpec` / `resolveDisplaySettings` 回退值） |
-| `profileConfig.ts` | 博主资料：头像 / 名称 / 简介 / 社交链接 / [手机导航抽屉插画](#手机导航抽屉) |
+| `profileConfig.ts` | 博主资料：头像 / 名称 / 简介 / 社交链接（[手机导航抽屉](#手机导航抽屉) 共用） |
 | `licenseConfig.ts` | 文章版权声明（全站默认；单篇可用 frontmatter `license` 覆写） |
 | `expressiveCodeConfig.ts` | 代码块明暗主题 |
 | `navBarConfig.ts` | 导航栏链接（`LinkPresets` 预设表 + 组装） |
@@ -142,16 +142,6 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 ## 手机导航抽屉
 
 点击窄屏顶栏左侧的菜单按钮打开抽屉。要调整菜单顺序、链接或折叠分组，修改 `navBarConfig.links`；要调整顶部头像、名称和社交按钮，修改 `profileConfig` 的 `avatar`、`name` 和 `links`。这些资料与侧栏资料卡共用，隐藏资料卡不会隐藏抽屉。`aboutConfig.enable` 关闭时，头像仍显示，但不再链接到关于页。
-
-`profileConfig.drawerIllustration` 默认使用 `assets/images/drawer.svg`。可直接修改 `src/config/profileConfig.ts` 中的字段，或在内容仓的 `config/profile.yaml` 中覆盖：
-
-```yaml
-drawerIllustration: "assets/images/my-drawer.webp"
-```
-
-相对路径从 `src/` 解析，`/images/my-drawer.webp` 对应 `public/images/my-drawer.webp`，也可填写完整 HTTPS 地址。推荐透明背景的 PNG 或 WebP。**关闭插画请显式写 `drawerIllustration: ""`**，删除 YAML 覆盖项会恢复主题默认值。
-
-插画首次打开抽屉时才会挂载。它在导航下方等比缩放，短屏或分组展开时可向下滚动查看。留空时不生成图片节点、不占空间。交互和验证见[手机导航抽屉与内容侧栏](../../../docs/sidebar-system.md#手机导航抽屉与内容侧栏)。
 
 ## 侧栏编排与页框宽度
 

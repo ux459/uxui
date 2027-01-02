@@ -9,7 +9,7 @@ import RouteProgress from "@components/organisms/RouteProgress.svelte";
 import SideBar from "@components/organisms/SideBar.astro";
 import SiteNavigationDrawer from "@components/organisms/SiteNavigationDrawer.svelte";
 import TopAppBar from "@components/organisms/TopAppBar.astro";
-import { resolveAsset, resolveImageAsset } from "@utils/asset-utils";
+import { resolveImageAsset } from "@utils/asset-utils";
 import {
 	generateGridClasses,
 	generateMainContentClasses,
@@ -50,10 +50,6 @@ if (typeof avatar !== "string" && avatar.width >= 256) {
 		await getImage({ src: avatar, width: 256, format: "webp", quality: 72 })
 	).src;
 }
-const drawerIllustration = await resolveAsset(
-	profileConfig.drawerIllustration ?? "",
-);
-
 const {
 	title,
 	banner,
@@ -161,7 +157,7 @@ const hasTocWidget =
     </div>
 </div>
 
-<SiteNavigationDrawer client:load avatar={drawerAvatar} illustration={drawerIllustration} />
+<SiteNavigationDrawer client:load avatar={drawerAvatar} />
 {contextMenuConfig.enable && (
 	<ContextMenu
 		actions={contextMenuConfig.actions}
