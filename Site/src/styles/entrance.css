@@ -61,9 +61,10 @@
 		filter: blur(8px);
 	}
 
+	/* drop：初始只隐藏不位移，避免固定顶栏整体移出视口后无法与视口相交；
+	   真正的 -5rem 下落位移由 m3e-entrance-drop 关键帧在入场时播放 */
 	html.motion-ready:not(.motion-reduced) [data-entrance="drop"]:not([data-entrance-state="entered"]) {
-		transform: translate3d(0, -5rem, 0) scale(0.96);
-		filter: blur(8px);
+		transform: none;
 	}
 
 	/* drift：只位移缩放、不控制 opacity，留给自带低透明度/装饰元素 */
