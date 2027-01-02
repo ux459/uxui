@@ -84,10 +84,22 @@ async function openSitePage(
 			.trim()
 			.startsWith("#");
 	});
-	// 等待 onload-animation 全部收敛（跳过 display:none 元素），防止动画中间帧
+	// 等待入场动效系统接管并全部收敛（视口内元素 opacity 回到 1），
+	// 防止大幅入场动画的中间帧（半透明文本）被 axe 误报 color-contrast
+	await page.waitForFunction(
+		() => window.__uxuiEntranceReady === true,
+		undefined,
+		{
+			timeout: 15_000,
+		},
+	);
 	await page.waitForFunction(
 		() => {
-			const els = [...document.querySelectorAll(".onload-animation")];
+			const els = [
+				...document.querySelectorAll<HTMLElement>(
+					'[data-entrance-state="entered"]',
+				),
+			];
 			return els.every((el) => {
 				if ((el as HTMLElement).offsetParent === null) return true;
 				return getComputedStyle(el).opacity === "1";
