@@ -8,8 +8,10 @@ image: "/og/zero-the-p-value-story.png"
 draft: false
 ---
 
-**⚠️ 本文由 AI 生成，请谨慎鉴别。**  
-文中的人物、地名、编号与情节均为虚构，不代表任何真实个体或机构。涉及技术参数、时间与数据的部分可能存在错误，引用前请自行核对原文。
+<div style="border:1px solid currentColor;border-radius:10px;padding:14px 16px;margin:0 0 1.6em;opacity:.85;font-size:.92em;line-height:1.75">
+  <strong>⚠️ 本文由 AI 生成，请谨慎鉴别。</strong><br />
+  文中的人物、地名、编号与情节均为虚构，不代表任何真实个体或机构。涉及技术参数、时间与数据的部分可能存在错误，引用前请自行核对原文。
+</div>
 
 > 第三人称限知。全程贴着米诺——她不懂的，读者也不懂。
 >
@@ -163,22 +165,16 @@ draft: false
 
 她想了想，想明白了：会动的东西，留不住。
 
-关卡备注 · 一 · 墙
-
-玩法段落
-:   教学层。室内，无追逐，目标是让玩家学会「粉笔能留痕」与「有些东西留不住」。
-
-机制
-:   计数与留痕。
-
-道具
-:   粉笔（唯一入口道具）。错误用法——画在会动的东西上，第二天消失。
-
-时长
-:   6–8 分钟。
-
-验收
-:   玩家不需要提示，自己试出「画在奶奶手背上会没」；走出去时记得粉笔只剩一小截（为第六章的舍弃做伏笔）。
+<div style="border-left:3px solid currentColor;padding:.85em 0 .85em 1.1em;margin:1.8em 0;opacity:.88;font-size:.93em">
+  <div style="font-size:.72em;letter-spacing:.14em;opacity:.55;margin-bottom:.6em">关卡备注 · 一 · 墙</div>
+  <dl style="margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:.4em .9em;line-height:1.75">
+    <dt style="margin:0;opacity:.55">玩法段落</dt><dd style="margin:0">教学层。室内，无追逐，目标是让玩家学会「粉笔能留痕」与「有些东西留不住」。</dd>
+    <dt style="margin:0;opacity:.55">机制</dt><dd style="margin:0">计数与留痕。</dd>
+    <dt style="margin:0;opacity:.55">道具</dt><dd style="margin:0">粉笔（唯一入口道具）。错误用法——画在会动的东西上，第二天消失。</dd>
+    <dt style="margin:0;opacity:.55">时长</dt><dd style="margin:0">6–8 分钟。</dd>
+    <dt style="margin:0;opacity:.55">验收</dt><dd style="margin:0">玩家不需要提示，自己试出「画在奶奶手背上会没」；走出去时记得粉笔只剩一小截（为第六章的舍弃做伏笔）。</dd>
+  </dl>
+</div>
 
 ## 二 · 街
 
@@ -278,22 +274,16 @@ draft: false
 
 牌子上写着号。
 
-关卡备注 · 二 · 街
-
-玩法段落
-:   第一次上路。把「板子只认牌不认人」这条规则交给玩家自己发现。
-
-机制
-:   跟随（贴着别人的背过检测点）。阴影与遮挡作为软提示，不做隐形墙。
-
-关键挫败
-:   伸碗被拒。这次失败不扣任何资源，只给一次被拒绝的体感。
-
-时长
-:   12–15 分钟。
-
-验收
-:   玩家能自己说出「要过板子得跟在别人后面」；记住舀汤人手背上那个褪色的印。
+<div style="border-left:3px solid currentColor;padding:.85em 0 .85em 1.1em;margin:1.8em 0;opacity:.88;font-size:.93em">
+  <div style="font-size:.72em;letter-spacing:.14em;opacity:.55;margin-bottom:.6em">关卡备注 · 二 · 街</div>
+  <dl style="margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:.4em .9em;line-height:1.75">
+    <dt style="margin:0;opacity:.55">玩法段落</dt><dd style="margin:0">第一次上路。把「板子只认牌不认人」这条规则交给玩家自己发现。</dd>
+    <dt style="margin:0;opacity:.55">机制</dt><dd style="margin:0">跟随（贴着别人的背过检测点）。阴影与遮挡作为软提示，不做隐形墙。</dd>
+    <dt style="margin:0;opacity:.55">关键挫败</dt><dd style="margin:0">伸碗被拒。这次失败不扣任何资源，只给一次被拒绝的体感。</dd>
+    <dt style="margin:0;opacity:.55">时长</dt><dd style="margin:0">12–15 分钟。</dd>
+    <dt style="margin:0;opacity:.55">验收</dt><dd style="margin:0">玩家能自己说出「要过板子得跟在别人后面」；记住舀汤人手背上那个褪色的印。</dd>
+  </dl>
+</div>
 
 ## 三 · 后巷
 
@@ -425,25 +415,17 @@ draft: false
 
 墙上多了一个红印。手背上还是红的。
 
-关卡备注 · 三 · 后巷
-
-玩法段落
-:   第一条分支线。巷子、小门、车，三个空间靠一辆车串起来。
-
-机制
-:   归属（盖章）。给东西盖印，东西就被当成「有主的废弃物」被车收走。
-
-道具
-:   印章。错误用法——盖在自己身上洗不掉，从此被当成已收走的东西（舀汤那句「收走了还来」是唯一一次明说）。
-
-正确用法
-:   盖在挡路的箱子上，第二天路通。这一条要玩家自己试出来，不许给提示。
-
-时长
-:   18–22 分钟。
-
-验收
-:   玩家至少经历一次「盖自己→被拒」和一次「盖东西→清路」；离场时手背红印仍清晰可见（后续所有 NPC 反应都靠这个标记）。
+<div style="border-left:3px solid currentColor;padding:.85em 0 .85em 1.1em;margin:1.8em 0;opacity:.88;font-size:.93em">
+  <div style="font-size:.72em;letter-spacing:.14em;opacity:.55;margin-bottom:.6em">关卡备注 · 三 · 后巷</div>
+  <dl style="margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:.4em .9em;line-height:1.75">
+    <dt style="margin:0;opacity:.55">玩法段落</dt><dd style="margin:0">第一条分支线。巷子、小门、车，三个空间靠一辆车串起来。</dd>
+    <dt style="margin:0;opacity:.55">机制</dt><dd style="margin:0">归属（盖章）。给东西盖印，东西就被当成「有主的废弃物」被车收走。</dd>
+    <dt style="margin:0;opacity:.55">道具</dt><dd style="margin:0">印章。错误用法——盖在自己身上洗不掉，从此被当成已收走的东西（舀汤那句「收走了还来」是唯一一次明说）。</dd>
+    <dt style="margin:0;opacity:.55">正确用法</dt><dd style="margin:0">盖在挡路的箱子上，第二天路通。这一条要玩家自己试出来，不许给提示。</dd>
+    <dt style="margin:0;opacity:.55">时长</dt><dd style="margin:0">18–22 分钟。</dd>
+    <dt style="margin:0;opacity:.55">验收</dt><dd style="margin:0">玩家至少经历一次「盖自己→被拒」和一次「盖东西→清路」；离场时手背红印仍清晰可见（后续所有 NPC 反应都靠这个标记）。</dd>
+  </dl>
+</div>
 
 ## 四 · 本子
 
@@ -531,22 +513,16 @@ draft: false
 
 窗子里没有声音了。
 
-关卡备注 · 四 · 本子
-
-玩法段落
-:   垂直段。三层外部攀爬 + 一次隔窗观察，全程不进入室内，只能看不能碰。
-
-机制
-:   攀爬（软箱子会塌，必须换手换重心）、找字（用已知的少量汉字做筛选）。
-
-信息投放
-:   全作第一次让玩家知道「她本来有号，是被人写错的」。不许用旁白，只许玩家自己在本子上找到并对比两个字。
-
-时长
-:   20–25 分钟。
-
-验收
-:   玩家能把「米娜 / 米诺」的差别指出来；能复述「名字写错→号被划掉」这条因果。
+<div style="border-left:3px solid currentColor;padding:.85em 0 .85em 1.1em;margin:1.8em 0;opacity:.88;font-size:.93em">
+  <div style="font-size:.72em;letter-spacing:.14em;opacity:.55;margin-bottom:.6em">关卡备注 · 四 · 本子</div>
+  <dl style="margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:.4em .9em;line-height:1.75">
+    <dt style="margin:0;opacity:.55">玩法段落</dt><dd style="margin:0">垂直段。三层外部攀爬 + 一次隔窗观察，全程不进入室内，只能看不能碰。</dd>
+    <dt style="margin:0;opacity:.55">机制</dt><dd style="margin:0">攀爬（软箱子会塌，必须换手换重心）、找字（用已知的少量汉字做筛选）。</dd>
+    <dt style="margin:0;opacity:.55">信息投放</dt><dd style="margin:0">全作第一次让玩家知道「她本来有号，是被人写错的」。不许用旁白，只许玩家自己在本子上找到并对比两个字。</dd>
+    <dt style="margin:0;opacity:.55">时长</dt><dd style="margin:0">20–25 分钟。</dd>
+    <dt style="margin:0;opacity:.55">验收</dt><dd style="margin:0">玩家能把「米娜 / 米诺」的差别指出来；能复述「名字写错→号被划掉」这条因果。</dd>
+  </dl>
+</div>
 
 ## 五 · 镜
 
@@ -638,25 +614,17 @@ draft: false
 
 手背上那个红印还在，颜色比昨天更深，边上洇开了一点。
 
-关卡备注 · 五 · 镜
-
-玩法段落
-:   第一次正面遭遇「收东西的人」。躲藏不是解谜，是节奏——他停，她也停。
-
-机制
-:   躲藏（洞内视野受限、呼吸音、纸板会响）。
-
-道具
-:   镜片。错误用法——照别人，对方会转身找她并把牌子藏起来（从此那个人不再显示号）。正确用法——挡住风看远处的字。
-
-情绪点
-:   第一次照自己。这一章之前，玩家从没见过她的正脸。
-
-时长
-:   15–18 分钟。
-
-验收
-:   玩家用镜片读到过至少三个陌生人的名字；被照过的那个人之后不再显示号（可回收状态）。
+<div style="border-left:3px solid currentColor;padding:.85em 0 .85em 1.1em;margin:1.8em 0;opacity:.88;font-size:.93em">
+  <div style="font-size:.72em;letter-spacing:.14em;opacity:.55;margin-bottom:.6em">关卡备注 · 五 · 镜</div>
+  <dl style="margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:.4em .9em;line-height:1.75">
+    <dt style="margin:0;opacity:.55">玩法段落</dt><dd style="margin:0">第一次正面遭遇「收东西的人」。躲藏不是解谜，是节奏——他停，她也停。</dd>
+    <dt style="margin:0;opacity:.55">机制</dt><dd style="margin:0">躲藏（洞内视野受限、呼吸音、纸板会响）。</dd>
+    <dt style="margin:0;opacity:.55">道具</dt><dd style="margin:0">镜片。错误用法——照别人，对方会转身找她并把牌子藏起来（从此那个人不再显示号）。正确用法——挡住风看远处的字。</dd>
+    <dt style="margin:0;opacity:.55">情绪点</dt><dd style="margin:0">第一次照自己。这一章之前，玩家从没见过她的正脸。</dd>
+    <dt style="margin:0;opacity:.55">时长</dt><dd style="margin:0">15–18 分钟。</dd>
+    <dt style="margin:0;opacity:.55">验收</dt><dd style="margin:0">玩家用镜片读到过至少三个陌生人的名字；被照过的那个人之后不再显示号（可回收状态）。</dd>
+  </dl>
+</div>
 
 ## 六 · 秤
 
@@ -766,25 +734,17 @@ draft: false
 
 从那天起，她再也画不了日子。
 
-关卡备注 · 六 · 秤
-
-玩法段落
-:   全作唯一的负重段。铜块既是钥匙也是枷锁，用它开门，就不能带着它过去。
-
-机制
-:   重量（移速、抬腿高度、跳跃距离全部受铜块影响）、舍弃（丢弃不可撤销，永久从存档消失）。
-
-道具
-:   秤砣。错误用法——一直背着，会卡在窄缝里过不去。
-
-关键代价
-:   粉笔、手套、糖三件，玩家必须亲手丢。糖是明确说要留给奶奶的，这一件必须让玩家自己放下去，不能自动丢。
-
-时长
-:   18–20 分钟。
-
-验收
-:   玩家丢弃三件以上物品后能明显感到移动变快；存档里「已丢弃」计数 +3；此后章节不再出现粉笔。
+<div style="border-left:3px solid currentColor;padding:.85em 0 .85em 1.1em;margin:1.8em 0;opacity:.88;font-size:.93em">
+  <div style="font-size:.72em;letter-spacing:.14em;opacity:.55;margin-bottom:.6em">关卡备注 · 六 · 秤</div>
+  <dl style="margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:.4em .9em;line-height:1.75">
+    <dt style="margin:0;opacity:.55">玩法段落</dt><dd style="margin:0">全作唯一的负重段。铜块既是钥匙也是枷锁，用它开门，就不能带着它过去。</dd>
+    <dt style="margin:0;opacity:.55">机制</dt><dd style="margin:0">重量（移速、抬腿高度、跳跃距离全部受铜块影响）、舍弃（丢弃不可撤销，永久从存档消失）。</dd>
+    <dt style="margin:0;opacity:.55">道具</dt><dd style="margin:0">秤砣。错误用法——一直背着，会卡在窄缝里过不去。</dd>
+    <dt style="margin:0;opacity:.55">关键代价</dt><dd style="margin:0">粉笔、手套、糖三件，玩家必须亲手丢。糖是明确说要留给奶奶的，这一件必须让玩家自己放下去，不能自动丢。</dd>
+    <dt style="margin:0;opacity:.55">时长</dt><dd style="margin:0">18–20 分钟。</dd>
+    <dt style="margin:0;opacity:.55">验收</dt><dd style="margin:0">玩家丢弃三件以上物品后能明显感到移动变快；存档里「已丢弃」计数 +3；此后章节不再出现粉笔。</dd>
+  </dl>
+</div>
 
 ## 七 · 笔
 
@@ -894,25 +854,17 @@ draft: false
 
 她还不知道：笔只有这一支，本子只有这一本，字是别人写的。
 
-关卡备注 · 七 · 笔
-
-玩法段落
-:   全作唯一的「加害」段。玩家已经有能力改写，第一个改写对象是玩家自己挑的。
-
-机制
-:   改写（笔尖要压、要提，改错了不能撤回）。
-
-不可逆
-:   被改号的那个人永久消失——之后所有场景里，巷子小门保持敞开，车不再来，这个人的声音和动作全部移除。
-
-关键设计
-:   不提供「改回去」的选项。玩家会试着改回去，让他发现改不回去。
-
-时长
-:   20–25 分钟。
-
-验收
-:   玩家自己动手改过至少一个人的号；第二天回到巷子时，能意识到「不是车不来了，是人不在了」。
+<div style="border-left:3px solid currentColor;padding:.85em 0 .85em 1.1em;margin:1.8em 0;opacity:.88;font-size:.93em">
+  <div style="font-size:.72em;letter-spacing:.14em;opacity:.55;margin-bottom:.6em">关卡备注 · 七 · 笔</div>
+  <dl style="margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:.4em .9em;line-height:1.75">
+    <dt style="margin:0;opacity:.55">玩法段落</dt><dd style="margin:0">全作唯一的「加害」段。玩家已经有能力改写，第一个改写对象是玩家自己挑的。</dd>
+    <dt style="margin:0;opacity:.55">机制</dt><dd style="margin:0">改写（笔尖要压、要提，改错了不能撤回）。</dd>
+    <dt style="margin:0;opacity:.55">不可逆</dt><dd style="margin:0">被改号的那个人永久消失——之后所有场景里，巷子小门保持敞开，车不再来，这个人的声音和动作全部移除。</dd>
+    <dt style="margin:0;opacity:.55">关键设计</dt><dd style="margin:0">不提供「改回去」的选项。玩家会试着改回去，让他发现改不回去。</dd>
+    <dt style="margin:0;opacity:.55">时长</dt><dd style="margin:0">20–25 分钟。</dd>
+    <dt style="margin:0;opacity:.55">验收</dt><dd style="margin:0">玩家自己动手改过至少一个人的号；第二天回到巷子时，能意识到「不是车不来了，是人不在了」。</dd>
+  </dl>
+</div>
 
 ## 八 · 门
 
@@ -1032,33 +984,28 @@ draft: false
 
 她伸手摸了一下，然后低下头，在它旁边刻了一道。
 
-关卡备注 · 八 · 门
+<div style="border-left:3px solid currentColor;padding:.85em 0 .85em 1.1em;margin:1.8em 0;opacity:.88;font-size:.93em">
+  <div style="font-size:.72em;letter-spacing:.14em;opacity:.55;margin-bottom:.6em">关卡备注 · 八 · 门</div>
+  <dl style="margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:.4em .9em;line-height:1.75">
+    <dt style="margin:0;opacity:.55">玩法段落</dt><dd style="margin:0">终局。没有追逐，没有解谜，只有一次书写和一次落座。</dd>
+    <dt style="margin:0;opacity:.55">机制</dt><dd style="margin:0">改写 + 结算。写下那个圈之后，存档当场改名 <code>0.archived</code>，主菜单多出一条灰色条目，只能看，不能进。</dd>
+    <dt style="margin:0;opacity:.55">不可逆</dt><dd style="margin:0">终局前所有选择在这里结账——死过几次、扔了多少东西、改过几个人，都在最后那间屋子的墙上以刻痕形式呈现。</dd>
+    <dt style="margin:0;opacity:.55">时长</dt><dd style="margin:0">12–15 分钟（含一次从队尾走到板子的长镜头，全程不许跳过）。</dd>
+    <dt style="margin:0;opacity:.55">验收</dt><dd style="margin:0">玩家看到喇叭念对名字；能自己发现「椅子里坐着的是她」；回到主菜单看到已归档条目。</dd>
+  </dl>
+</div>
 
-玩法段落
-:   终局。没有追逐，没有解谜，只有一次书写和一次落座。
-
-机制
-:   改写 + 结算。写下那个圈之后，存档当场改名 `0.archived`，主菜单多出一条灰色条目，只能看，不能进。
-
-不可逆
-:   终局前所有选择在这里结账——死过几次、扔了多少东西、改过几个人，都在最后那间屋子的墙上以刻痕形式呈现。
-
-时长
-:   12–15 分钟（含一次从队尾走到板子的长镜头，全程不许跳过）。
-
-验收
-:   玩家看到喇叭念对名字；能自己发现「椅子里坐着的是她」；回到主菜单看到已归档条目。
-
-ARCHIVE
-
-编号 0 · 已归档
-
-走了多远　　　—  
-死过几次　　　—  
-扔了多少东西　—  
-帮过几个人　　—
-
-此条目不可进入，也不可删除。
+<div style="border:1px solid currentColor;border-radius:10px;padding:1.1em 1.25em;margin:2em 0;opacity:.8;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:2">
+  <div style="letter-spacing:.18em;font-size:.72em;opacity:.55">ARCHIVE</div>
+  <div style="margin-top:.5em">编号 0 · 已归档</div>
+  <div style="opacity:.6;margin-top:.4em">
+    走了多远　　　—<br />
+    死过几次　　　—<br />
+    扔了多少东西　—<br />
+    帮过几个人　　—
+  </div>
+  <div style="margin-top:.7em;font-size:.85em;opacity:.5">此条目不可进入，也不可删除。</div>
+</div>
 
 ---
 

@@ -50,6 +50,13 @@ UXUI is a blog theme built with Astro 7, Svelte 5, Tailwind 4, Stylus, and pnpm.
 - If Stylus/Svelte changes appear stale in dev, clear `node_modules/.vite` and `.astro` and restart. If a Markdown/rehype/remark change appears stale, clear `.astro/data-store.json` and restart.
 - Wait for theme initialization (`--mc-primary`) and `onload-animation` convergence before asserting computed styles or running accessibility checks.
 
+## Versioning and changelog
+
+- The site version lives in `Site/package.json` (`version`) and is rendered in the footer. This fork is no longer tracking the upstream UXUI version: it starts at `0.1.0`, and every future round only increments the last digit (`0.1.1`, `0.1.2`, …) unless the user explicitly says otherwise. Each round also carries a short codename (currently `RE` for `0.1.0`), written as `v0.1.0 — RE`.
+- The user-facing changelog at `Site/src/content/spec/changelog.md` (route `/changelog/`) is grouped by version, not by date: `## v0.1.0 — RE（YYYY-MM-DD）` on top, newest first. The legacy Mizuki-era date sections stay below under `## 旧站时期（2026 年，按日期记录）` with `### YYYY-MM-DD` headings.
+- The root `CHANGELOG.md` mirrors the same version (`## 0.1.0 — RE — YYYY-MM-DD`, bilingual) and must be updated in the same commit as `package.json`.
+- When a round ships changes worth recording, bump the last digit, add a new version section at the top of both changelogs, and update the codename in the heading. Do not rename the old dated sections.
+
 ## Repository context
 
 - Sidebar configuration flows from `src/config/sidebarConfig.ts` through the `componentMap` registry in `src/components/organisms/SideBar.astro` to widget rendering. `SidebarPage` in `src/types/sidebarConfig.ts` is authoritative for page identifiers (`notFound`, `home`, `archive`, `friends`, `moments`, `anime`, `compass`, `skills`, `projects`, `devices`, `games`, `timeline`, `albums`, `about`, `categories`, `tags`, `rss`, `atom`, `post`). The `pages` filter reads `data-current-page` from `#swup-container` on SSR and after Swup replacement.

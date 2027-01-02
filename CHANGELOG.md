@@ -3,6 +3,16 @@
 UXUI release history, in Chinese and English. Version numbers follow `package.json`.
 UXUI 各版本的主要改动，中英双语。版本号以 `package.json` 为准。
 
+## 0.1.0 — RE — 2027-01-02
+
+### 中文
+- 变更：版本号降级至 0.1.x，本轮代号 RE；从本版起只递增末位；更新日志改按版本记录，站内 /changelog/ 同规
+- 变更：《零号》还原旧站内联样式 HTML 块（AI 提示框、关卡备注 dl 定义列表、ARCHIVE 卡片），更新日志页改按版本分组并保留旧站日期记录
+
+### English
+- Changed: version dropped to 0.1.x with codename RE for this round; from now on only the last digit increments, and the changelog is grouped by version (site /changelog/ follows the same rule)
+- Changed: restored the original inline-styled HTML blocks in the 《零号》 article (AI notice, per-chapter level notes as definition lists, ARCHIVE card), and regrouped the changelog page by version while keeping the legacy date-based entries
+
 ## 2.2.2 — 2026-12-28
 
 ### 中文
