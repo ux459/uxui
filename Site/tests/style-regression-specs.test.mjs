@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -11,7 +11,12 @@ import {
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const SITE_TESTS = join(ROOT, "tests", "site");
-const WORKFLOW_PATH = join(ROOT, ".github", "workflows", "ci.yml");
+// monorepo 布局下 workflow 位于仓库根（Site/..），单独 Site 包则位于 Site/.github
+const WORKFLOW_PATH = existsSync(
+	join(ROOT, ".github", "workflows", "ci.yml"),
+)
+	? join(ROOT, ".github", "workflows", "ci.yml")
+	: join(ROOT, "..", ".github", "workflows", "ci.yml");
 
 test("style runner includes every applicable site spec and excludes local-only suites", () => {
 	const discovered = readdirSync(SITE_TESTS)

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
+	existsSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
@@ -17,8 +18,11 @@ import { parse as parseYaml } from "yaml";
 const CLASSIFIER = fileURLToPath(
 	new URL("../scripts/ci/classify-browser-suites.sh", import.meta.url),
 );
+// monorepo 布局下 workflow 位于仓库根（Site/..），单独 Site 包则位于 Site/.github
 const WORKFLOW = fileURLToPath(
-	new URL("../.github/workflows/ci.yml", import.meta.url),
+	existsSync(new URL("../.github/workflows/ci.yml", import.meta.url))
+		? new URL("../.github/workflows/ci.yml", import.meta.url)
+		: new URL("../../.github/workflows/ci.yml", import.meta.url),
 );
 const GUARD = fileURLToPath(
 	new URL("../scripts/ci/classifier-change-guard.sh", import.meta.url),
