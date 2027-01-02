@@ -84,13 +84,15 @@ async function openSitePage(
 			.trim()
 			.startsWith("#");
 	});
-	// 等待入场动效系统接管并全部收敛（视口内元素 opacity 回到 1），
-	// 防止大幅入场动画的中间帧（半透明文本）被 axe 误报 color-contrast
+	// 等待入场动效系统接管（或 dev 冷启动超过 2s 兜底：motion-ready 被移除、
+	// 内容直接可见），防止大幅入场动画的中间帧被 axe 误报 color-contrast
 	await page.waitForFunction(
-		() => window.__uxuiEntranceReady === true,
+		() =>
+			window.__uxuiEntranceReady === true ||
+			!document.documentElement.classList.contains("motion-ready"),
 		undefined,
 		{
-			timeout: 15_000,
+			timeout: 30_000,
 		},
 	);
 	await page.waitForFunction(

@@ -494,11 +494,15 @@ test.describe("entrance motion (data-entrance)", () => {
 	 * __uxuiEntranceReady，motion-ready 状态由调用方读取后分支处理。
 	 */
 	async function waitEntranceReady(page: import("@playwright/test").Page) {
+		// dev 冷启动可能超过 Layout 的 2s 兜底，此时 motion-ready 被移除（内容
+		// 直接可见的安全降级），也视为“就绪”，由调用方分支处理。
 		await page.waitForFunction(
-			() => window.__uxuiEntranceReady === true,
+			() =>
+				window.__uxuiEntranceReady === true ||
+				!document.documentElement.classList.contains("motion-ready"),
 			undefined,
 			{
-				timeout: 10000,
+				timeout: 30000,
 			},
 		);
 	}
