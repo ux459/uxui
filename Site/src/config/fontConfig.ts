@@ -28,6 +28,8 @@ import { resolveFontOptions as resolve } from "../utils/font-options.ts";
  *   1. 安装字体包（如 `pnpm.cmd add @fontsource/inter`）；
  *   2. 设置 `source: "fontsource"`，并在 `file` 中填入对应的 CSS 路径（如 `"@fontsource/inter/400.css"`）；
  *   3. 将 `family` 设为对应的字体名称（如 `"Inter"`）。
+ *   注意：fontsource 依赖 Astro 构建期联网拉取 woff2 与元数据，离线/受限网络环境会构建失败；
+ *   默认配置已全部改为 `source: "local"`，字体文件内置在 src/assets/fonts/ 下。
  *
  * ─────────────────────────────────────────────────────────────────────────────
  * 【修改后的验证命令】
@@ -56,27 +58,31 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 			id: "outfit-body",
 			family: "Outfit",
 			role: "body",
-			source: "fontsource",
+			source: "local",
 			variants: [
 				{
-					file: "@fontsource/outfit/400.css",
+					file: "src/assets/fonts/outfit-latin-400-normal.woff2",
 					weight: 400,
 					style: "normal",
+					subset: "latin",
 				},
 				{
-					file: "@fontsource/outfit/500.css",
+					file: "src/assets/fonts/outfit-latin-500-normal.woff2",
 					weight: 500,
 					style: "normal",
+					subset: "latin",
 				},
 				{
-					file: "@fontsource/outfit/700.css",
+					file: "src/assets/fonts/outfit-latin-700-normal.woff2",
 					weight: 700,
 					style: "normal",
+					subset: "latin",
 				},
 			],
 			fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 			display: "swap",
 			preload: false,
+			licenseFile: "src/assets/fonts/LICENSE-Outfit.txt",
 		},
 
 		// ---------------------------------------------------------------------
@@ -106,17 +112,19 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 			id: "jetbrains-mono",
 			family: "JetBrains Mono",
 			role: "mono",
-			source: "fontsource",
+			source: "local",
 			variants: [
 				{
-					file: "@fontsource-variable/jetbrains-mono/index.css",
+					file: "src/assets/fonts/jetbrains-mono-latin-wght-normal.woff2",
 					weight: "100 800",
 					style: "normal",
+					subset: "latin",
 				},
 				{
-					file: "@fontsource-variable/jetbrains-mono/wght-italic.css",
+					file: "src/assets/fonts/jetbrains-mono-latin-wght-italic.woff2",
 					weight: "100 800",
 					style: "italic",
+					subset: "latin",
 				},
 			],
 			fallback: [
@@ -129,6 +137,7 @@ export const fontConfig: FontConfig = withUserConfig("font", {
 			],
 			display: "swap",
 			preload: false,
+			licenseFile: "src/assets/fonts/LICENSE-JetBrainsMono.txt",
 		},
 	],
 

@@ -46,15 +46,6 @@ importers:
       '@fancyapps/ui':
         specifier: ^6.1.15
         version: 6.1.15
-      '@fontsource-variable/jetbrains-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/outfit':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/roboto':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@iconify-json/fa7-brands':
         specifier: ^1.2.4
         version: 1.2.4
@@ -1464,15 +1455,6 @@ packages:
 
   '@fancyapps/ui@6.1.15':
     resolution: {integrity: sha512-J1w/ZLhkXzMSHZ7Bg1iX7GFA/YkH/Ka+r2HIX4pchwu6PNalfyzzgxghhP92CWlbH4ssV8qYPJ/KQcdRW5TVVw==}
-
-  '@fontsource-variable/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
-
-  '@fontsource/outfit@5.3.1':
-    resolution: {integrity: sha512-lawNhYEgHNDe6Bm99TPkCOa/rzVN19NAbU5NlM4wo04xpNBI1tguR2kdlRR0v8AldQbgBPyZN5Z9DequdfbVxA==}
-
-  '@fontsource/roboto@5.3.1':
-    resolution: {integrity: sha512-tkzW42hwQnrcWdr3yjZldgTslD3z9l8z93BE478r/hAWTDKoq4fZR6tgAaGVheYH8j+M/ffa8R8iaDPsau2fyw==}
 
   '@formatjs/ecma402-abstract@2.3.6':
     resolution: {integrity: sha512-HJnTFeRM2kVFVr5gr5kH1XP6K0JcJtE7Lzvtr3FS/so5f1kpsqqqxy5JF+FRaO6H2qmcMfAUIox7AJteieRtVw==}
@@ -8577,12 +8559,6 @@ snapshots:
       '@expressive-code/core': 0.44.4
 
   '@fancyapps/ui@6.1.15': {}
-
-  '@fontsource-variable/jetbrains-mono@5.3.1': {}
-
-  '@fontsource/outfit@5.3.1': {}
-
-  '@fontsource/roboto@5.3.1': {}
 
   '@formatjs/ecma402-abstract@2.3.6':
     dependencies:

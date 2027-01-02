@@ -1,14 +1,19 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { createWoff2Subset } from "../scripts/fonts/subset-fonts.mjs";
 
-const require = createRequire(import.meta.url);
+const REPO_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
 test("creates a WOFF2 subset without a system Python dependency", async () => {
-	const sourcePath = require.resolve(
-		"@fontsource/outfit/files/outfit-latin-400-normal.woff2",
+	const sourcePath = join(
+		REPO_ROOT,
+		"src",
+		"assets",
+		"fonts",
+		"outfit-latin-400-normal.woff2",
 	);
 	const sourceFont = await readFile(sourcePath);
 	const subset = await createWoff2Subset(sourceFont, "UXUI 123");

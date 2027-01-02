@@ -2,6 +2,8 @@
 
 UXUI 提供了一套全自动、类型安全且高性能的自托管字体系统。修改字体**无需改动任何 CSS、布局或组件**，只需要编辑单一配置文件：`src/config/fontConfig.ts`。本地 TTF/OTF 可以作为构建期子集化输入，但生产站点只允许交付优化后的 WOFF2。
 
+> 默认配置中的三款字体（Outfit、Yozai Medium、JetBrains Mono）都已作为 `.woff2` 文件内置在仓库的 `src/assets/fonts/` 里，构建过程完全不依赖外部网络；`source: "fontsource"` 仍受支持，但它会让 Astro 构建期去 CDN 拉取字体文件与元数据，见[场景 4](#场景-4使用-npm-的-fontsource-字体包)。
+
 ---
 
 ## 快速导航
@@ -129,6 +131,8 @@ export const fontConfig: FontConfig = {
 ---
 
 ### 场景 4：使用 npm 的 Fontsource 字体包
+
+> ⚠️ 走 `fontsource` 时，Astro 的字体管线会在**构建期**联网：从 `cdn.jsdelivr.net/fontsource` 下载 woff2、并从 `api.fontsource.org` 拉取字体元数据（用于生成 fallback 度量）。网络受限或离线环境会构建失败（`CannotFetchFontFile`）。国内/离线构建请优先把 woff2 放进 `src/assets/fonts/` 并设 `source: "local"`，也就是默认做法。
 
 Fontsource 提供了大量开源西文字体，无需手动下载 `.woff2` 文件。
 

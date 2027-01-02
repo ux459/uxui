@@ -8,7 +8,7 @@ import { runFontSubsetting } from "../src/integration/fonts.ts";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const fontAsset = (name) =>
-	join(REPO_ROOT, "node_modules", "@fontsource", "outfit", "files", name);
+	join(REPO_ROOT, "src", "assets", "fonts", name);
 
 const root = mkdtempSync(join(tmpdir(), "uxui-font-cache-"));
 test.after(() => rmSync(root, { recursive: true, force: true }));
