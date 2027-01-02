@@ -1,12 +1,16 @@
 /* ============================================================
-   M3E 入场动效系统（大幅位移 / 3D 倾斜 / 模糊消散 / 遮罩揭示）
+   M3E 入场动效系统（大幅位移 / 3D 倾斜 / 遮罩揭示）
    ------------------------------------------------------------
    - 由 src/utils/entrance.ts 负责观察可见性并写入
      data-entrance-state="entered" 与 --entrance-delay 延迟；
    - 初始隐藏状态只在 html.motion-ready（JS 可用、非 reduced）下生效，
      无 JS / 减少动效时内容直接可见；
-   - 动画只使用 opacity / transform / filter / clip-path，结束后通过
+   - 动画只使用 opacity / transform / clip-path，结束后通过
      animation-fill-mode: backwards 释放，不占用后续 hover 的 transform；
+   - 关键帧绝不使用 filter: blur()：模糊要对每帧的整块渲染表面做离屏
+     后处理，移动端 GPU 填充率吃不住，视觉上就是一卡一卡的（而滚动、
+     壁纸这类纯合成动画仍然流畅）。同理不加常驻 will-change（永久占
+     用图层），不改 letter-spacing（逐帧重排）；
    - 所有规则包在 prefers-reduced-motion: no-preference 内，系统或站点
      开启减少动效后立即回到终态。
    ============================================================ */
@@ -16,13 +20,14 @@
 	   关键：等待期间只降 opacity，绝不施加 transform / clip-path / filter。
 	   IntersectionObserver 以元素真实几何判定相交；若初始态就裁剪（如 mask 的
 	   clip-path: inset(0 0 100% 0)）或大幅位移，首屏元素会被判为不相交而
-	   永远不触发，必须等一次滚动补漏才出现。所有位移/裁剪/模糊统一放到
+	   永远不触发，必须等一次滚动补漏才出现。所有位移/裁剪统一放到
 	   关键帧 0%，配合 animation-fill-mode: backwards 在延迟期间播放隐藏态，
-	   视觉效果完全一致，但观察器永不漏判。 */
+	   视觉效果完全一致，但观察器永不漏判。
+	   等待态也不加 will-change：几十个元素常驻合成层会挤爆 GPU 内存，
+	   反而掉帧。 */
 	html.motion-ready:not(.motion-reduced)
 		[data-entrance]:not([data-entrance="drift"]):not([data-entrance-state="entered"]) {
 		opacity: 0;
-		will-change: opacity, transform, filter, clip-path;
 	}
 
 	/* left/right：位移量走变量，窄屏改为竖向大幅落位 + 更强旋转，
@@ -118,7 +123,6 @@
 		.custom-md[data-markdown-entrance]:not([data-markdown-entrance-ready])
 		> * {
 		opacity: 0;
-		will-change: opacity, transform, filter;
 	}
 
 	/* ---------- 首页横幅文案入场：标题砸入 + 副标题跟进 ---------- */
@@ -165,16 +169,13 @@
 	0% {
 		opacity: 0;
 		transform: perspective(1200px) translate3d(0, 5.5rem, 0) scale(0.88) rotateX(10deg);
-		filter: blur(10px);
 	}
 	58% {
 		opacity: 1;
-		filter: blur(0);
 	}
 	100% {
 		opacity: 1;
 		transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
-		filter: blur(0);
 	}
 }
 
@@ -182,16 +183,13 @@
 	0% {
 		opacity: 0;
 		transform: perspective(1400px) rotateX(22deg) translateY(4.5rem) scale(0.9);
-		filter: blur(8px);
 	}
 	60% {
 		opacity: 1;
-		filter: blur(0);
 	}
 	100% {
 		opacity: 1;
 		transform: perspective(1400px) rotateX(0deg) translateY(0) scale(1);
-		filter: blur(0);
 	}
 }
 
@@ -199,17 +197,14 @@
 	0% {
 		opacity: 0;
 		transform: translate3d(0, 4rem, 0) scale(0.62);
-		filter: blur(16px);
 	}
 	62% {
 		opacity: 1;
 		transform: translate3d(0, 0.5rem, 0) scale(1.035);
-		filter: blur(0);
 	}
 	100% {
 		opacity: 1;
 		transform: translate3d(0, 0, 0) scale(1);
-		filter: blur(0);
 	}
 }
 
@@ -217,17 +212,14 @@
 	0% {
 		opacity: 0;
 		transform: translate3d(0, 2.5rem, 0) scale(0.35) rotate(-8deg);
-		filter: blur(12px);
 	}
 	66% {
 		opacity: 1;
 		transform: translate3d(0, 0, 0) scale(1.055) rotate(1.5deg);
-		filter: blur(0);
 	}
 	100% {
 		opacity: 1;
 		transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-		filter: blur(0);
 	}
 }
 
@@ -240,16 +232,13 @@
 				0
 			)
 			rotate(var(--entrance-rot, -2.5deg)) scale(var(--entrance-scale, 0.92));
-		filter: blur(8px);
 	}
 	58% {
 		opacity: 1;
-		filter: blur(0);
 	}
 	100% {
 		opacity: 1;
 		transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-		filter: blur(0);
 	}
 }
 
@@ -262,16 +251,13 @@
 				0
 			)
 			rotate(var(--entrance-rot, 2.5deg)) scale(var(--entrance-scale, 0.92));
-		filter: blur(8px);
 	}
 	58% {
 		opacity: 1;
-		filter: blur(0);
 	}
 	100% {
 		opacity: 1;
 		transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-		filter: blur(0);
 	}
 }
 
@@ -280,7 +266,6 @@
 		opacity: 0;
 		transform: translate3d(0, 2.5rem, 0);
 		clip-path: inset(0 0 100% 0);
-		filter: blur(6px);
 	}
 	55% {
 		opacity: 1;
@@ -289,7 +274,6 @@
 		opacity: 1;
 		transform: translate3d(0, 0, 0);
 		clip-path: inset(0 0 0 0);
-		filter: blur(0);
 	}
 }
 
@@ -297,16 +281,13 @@
 	0% {
 		opacity: 0;
 		transform: translate3d(0, 3.5rem, 0) scale(0.98);
-		filter: blur(8px);
 	}
 	60% {
 		opacity: 1;
-		filter: blur(0);
 	}
 	100% {
 		opacity: 1;
 		transform: translate3d(0, 0, 0) scale(1);
-		filter: blur(0);
 	}
 }
 
@@ -314,16 +295,13 @@
 	0% {
 		opacity: 0;
 		transform: translate3d(0, -5rem, 0) scale(0.96);
-		filter: blur(8px);
 	}
 	60% {
 		opacity: 1;
-		filter: blur(0);
 	}
 	100% {
 		opacity: 1;
 		transform: translate3d(0, 0, 0) scale(1);
-		filter: blur(0);
 	}
 }
 
@@ -343,18 +321,13 @@
 	0% {
 		opacity: 0;
 		transform: scale(1.45) translateY(3rem);
-		letter-spacing: 0.12em;
-		filter: blur(18px);
 	}
 	58% {
 		opacity: 1;
-		filter: blur(0);
 	}
 	100% {
 		opacity: 1;
 		transform: scale(1) translateY(0);
-		letter-spacing: 0;
-		filter: blur(0);
 	}
 }
 
@@ -362,12 +335,10 @@
 	0% {
 		opacity: 0;
 		transform: translateY(3rem) scale(0.9);
-		filter: blur(10px);
 	}
 	100% {
 		opacity: 1;
 		transform: translateY(0) scale(1);
-		filter: blur(0);
 	}
 }
 
@@ -384,11 +355,9 @@
 	0% {
 		opacity: 1;
 		transform: translateY(0) scale(1);
-		filter: blur(0);
 	}
 	100% {
 		opacity: 0;
 		transform: translateY(-7rem) scale(0.8);
-		filter: blur(10px);
 	}
 }

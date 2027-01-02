@@ -83,27 +83,32 @@ enterers.forEach((el, i) => revealIn(el, { delay: i * 50 }));
   `data-entrance-state="entered"` 并设置 `--entrance-delay`；状态用 data 属性记录，
   避免 Svelte hydration 重写 class 丢失；
 - **等待态几何中性**：`[data-entrance]` 未入场时只设 `opacity: 0`，位移/旋转/
-  模糊/`clip-path` 全部写在关键帧 0% 并由 `animation-fill-mode: backwards` 在
+  `clip-path` 全部写在关键帧 0% 并由 `animation-fill-mode: backwards` 在
   `--entrance-delay` 期间维持。否则 `mask` 的 `clip-path: inset(0 0 100% 0)`
   或大幅 `transform` 会让 IntersectionObserver 判定相交面积为 0，首屏标题
   文字不触发入场、必须滚动一下才出现；运行时另在启动与动态节点插入后各补
   一次 `flushScrollCheck()`；
+- **只动合成属性（性能红线）**：关键帧只用 `opacity` / `transform` /
+  `clip-path`，**不再使用 `filter: blur()`**（模糊要对每帧的整块渲染表面做离屏
+  后处理，移动端 GPU 填充率吃不住，观感就是动画一卡一卡的，而同一时间滚动和
+  动态壁纸这类纯合成动画仍然流畅）。等待态也**不加 `will-change`**（几十个元素
+  常驻合成层会挤爆 GPU 内存），标题入场**不逐帧改 `letter-spacing`**（触发重排）；
 - **阶段式级联**：同批进入的元素按 DOM 顺序 70ms 递增（`STAGGER_MS`，最多 8 级），
   显式 delay 优先；
-- **变体幅度**（关键帧 0%）：`rise`（+5.5rem 下移、scale 0.88、rotateX 10°、blur 10px）、
-  `tilt`（rotateX 22°）、`zoom`（scale 0.62、blur 16px）、`pop`（scale 0.35、rotate -8°）、
+- **变体幅度**（关键帧 0%）：`rise`（+5.5rem 下移、scale 0.88、rotateX 10°）、
+  `tilt`（rotateX 22°）、`zoom`（scale 0.62）、`pop`（scale 0.35、rotate -8°）、
   `left/right`（∓8rem 横移、rotate、scale 0.92；窄屏 ≤767px 自动改为 +4.5rem 竖向落位、
   ±5° 旋转、scale 0.85，避免整宽卡片横移把移动端布局视口撑宽）、`mask`（clip-path 自上而下揭开）、
-  `text`（+3.5rem、blur 8px）、`drop`（-5rem 自上而下，导航栏用）、
+  `text`（+3.5rem）、`drop`（-5rem 自上而下，导航栏用）、
   `drift`（只位移缩放、不控制 opacity，留给自带低透明度装饰，如 404 水印）；
 - **Markdown 自动分块**：`.custom-md[data-markdown-entrance]` 的直接子块运行时自动分配
   `mask`（标题）/`rise`（pre/figure/table/div/blockquote）/`text`（其余）；
 - **滚动驱动**：支持 `animation-timeline: scroll()` 的浏览器上，首页 Banner 媒体随滚动
-  放大至 1.24（`m3e-banner-scroll-media`），Banner 文案上移缩小模糊淡出
+  放大至 1.24（`m3e-banner-scroll-media`），Banner 文案上移缩小并淡出
   （`m3e-hero-copy-scroll`，0→88vh）；
 - **降级**：`html.motion-ready` 由 Layout 头部内联脚本在非 reduced 时添加（5s 内运行时
   未接管自动移除；慢网络下运行时接管后仍会重新挂上 `motion-ready` 并正常播放入场，保证无 JS / 脚本异常时内容直接可见）；系统/站点 Reduce Motion 不加
-  隐藏态并立即 `revealNow`；关键帧只动 opacity/transform/filter/clip-path，结束
+  隐藏态并立即 `revealNow`；关键帧只动 opacity/transform/clip-path，结束
   `backwards` 释放，不占用 hover transform；
 - **横向溢出防护**：`html, body { overflow-x: clip }`，入场横向位移/旋转/滚动缩放不会产生
   可滚动横向溢出，移动端不会出现整页缩小、右侧露背景条；
@@ -118,6 +123,7 @@ enterers.forEach((el, i) => revealIn(el, { delay: i * 50 }));
 
 ## 4. 性能约定
 
+- 关键帧只用合成属性（opacity / transform / clip-path），不要用 filter: blur()（离屏模糊后处理在移动端会掉帧）；
 - 优先 CSS transition / WAAPI，避免逐帧 `requestAnimationFrame` 手写补间；
 - 动效只作用于 `transform` / `opacity` / 一次性高度动画，不长期持有布局；
 - 折叠动画读取一次 `scrollHeight`（单帧布局），结束后清除内联高度；
