@@ -12,32 +12,17 @@
    ============================================================ */
 
 @media (prefers-reduced-motion: no-preference) {
-	/* ---------- 初始隐藏状态（等待观察器触发） ---------- */
+	/* ---------- 初始隐藏状态（等待观察器触发） ----------
+	   关键：等待期间只降 opacity，绝不施加 transform / clip-path / filter。
+	   IntersectionObserver 以元素真实几何判定相交；若初始态就裁剪（如 mask 的
+	   clip-path: inset(0 0 100% 0)）或大幅位移，首屏元素会被判为不相交而
+	   永远不触发，必须等一次滚动补漏才出现。所有位移/裁剪/模糊统一放到
+	   关键帧 0%，配合 animation-fill-mode: backwards 在延迟期间播放隐藏态，
+	   视觉效果完全一致，但观察器永不漏判。 */
 	html.motion-ready:not(.motion-reduced)
 		[data-entrance]:not([data-entrance="drift"]):not([data-entrance-state="entered"]) {
 		opacity: 0;
 		will-change: opacity, transform, filter, clip-path;
-	}
-
-	html.motion-ready:not(.motion-reduced) [data-entrance="rise"]:not([data-entrance-state="entered"]) {
-		transform: perspective(1200px) translate3d(0, 5.5rem, 0) scale(0.88) rotateX(10deg);
-		filter: blur(10px);
-	}
-
-	html.motion-ready:not(.motion-reduced) [data-entrance="tilt"]:not([data-entrance-state="entered"]) {
-		transform: perspective(1400px) rotateX(22deg) translateY(4.5rem) scale(0.9);
-		transform-origin: 50% 0%;
-		filter: blur(8px);
-	}
-
-	html.motion-ready:not(.motion-reduced) [data-entrance="zoom"]:not([data-entrance-state="entered"]) {
-		transform: translate3d(0, 4rem, 0) scale(0.62);
-		filter: blur(16px);
-	}
-
-	html.motion-ready:not(.motion-reduced) [data-entrance="pop"]:not([data-entrance-state="entered"]) {
-		transform: translate3d(0, 2.5rem, 0) scale(0.35) rotate(-8deg);
-		filter: blur(12px);
 	}
 
 	/* left/right：位移量走变量，窄屏改为竖向大幅落位 + 更强旋转，
@@ -70,43 +55,6 @@
 			--entrance-rot: 5deg;
 			--entrance-scale: 0.85;
 		}
-	}
-
-	html.motion-ready:not(.motion-reduced) [data-entrance="left"]:not([data-entrance-state="entered"]) {
-		transform: translate3d(
-				var(--entrance-shift-x, -8rem),
-				var(--entrance-shift-y, 0rem),
-				0
-			)
-			rotate(var(--entrance-rot, -2.5deg)) scale(var(--entrance-scale, 0.92));
-		filter: blur(8px);
-	}
-
-	html.motion-ready:not(.motion-reduced) [data-entrance="right"]:not([data-entrance-state="entered"]) {
-		transform: translate3d(
-				var(--entrance-shift-x, 8rem),
-				var(--entrance-shift-y, 0rem),
-				0
-			)
-			rotate(var(--entrance-rot, 2.5deg)) scale(var(--entrance-scale, 0.92));
-		filter: blur(8px);
-	}
-
-	html.motion-ready:not(.motion-reduced) [data-entrance="mask"]:not([data-entrance-state="entered"]) {
-		transform: translate3d(0, 2.5rem, 0);
-		clip-path: inset(0 0 100% 0);
-		filter: blur(6px);
-	}
-
-	html.motion-ready:not(.motion-reduced) [data-entrance="text"]:not([data-entrance-state="entered"]) {
-		transform: translate3d(0, 3.5rem, 0) scale(0.98);
-		filter: blur(8px);
-	}
-
-	/* drop：初始只隐藏不位移，避免固定顶栏整体移出视口后无法与视口相交；
-	   真正的 -5rem 下落位移由 m3e-entrance-drop 关键帧在入场时播放 */
-	html.motion-ready:not(.motion-reduced) [data-entrance="drop"]:not([data-entrance-state="entered"]) {
-		transform: none;
 	}
 
 	/* drift：只位移缩放、不控制 opacity，留给自带低透明度/装饰元素 */

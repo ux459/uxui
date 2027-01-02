@@ -104,6 +104,9 @@ async function openSitePage(
 			];
 			return els.every((el) => {
 				if ((el as HTMLElement).offsetParent === null) return true;
+				// drift 为自带低透明度的装饰元素（如 404 水印 opacity: 0.04），
+				// 它的终态本来就不是 1，不能作为“入场未收敛”的依据
+				if (el.getAttribute("data-entrance") === "drift") return true;
 				return getComputedStyle(el).opacity === "1";
 			});
 		},
@@ -144,7 +147,11 @@ for (const mode of modes) {
 		test("手机悬浮目录（展开）", async ({ page }) => {
 			await page.setViewportSize({ width: 390, height: 844 });
 			await page.emulateMedia({ reducedMotion: "reduce" });
-			await openSitePage(page, "/posts/guide/", mode.theme);
+			await openSitePage(
+				page,
+				"/posts/finished-thats-it-blog-build/",
+				mode.theme,
+			);
 			await page.locator("#fab-toc-btn button").click();
 			await expect(page.locator("#floating-toc-close-btn")).toBeFocused();
 			const results = await new AxeBuilder({ page })
@@ -238,7 +245,7 @@ for (const mode of modes) {
 			await scan("results");
 			await input.fill("nothing");
 			await expect(panel.locator(".search-results__state-text")).toHaveText(
-				"No results found",
+				"没有找到相关结果",
 			);
 			await scan("empty");
 			await page.evaluate(() => {
@@ -250,7 +257,7 @@ for (const mode of modes) {
 			});
 			await input.fill("boom");
 			await expect(panel.locator(".search-results__state-text")).toHaveText(
-				"Search is unavailable right now",
+				"搜索暂时不可用",
 			);
 			await scan("error");
 		});
@@ -267,7 +274,7 @@ for (const mode of modes) {
 				const el = document.getElementById("display-setting");
 				return el && getComputedStyle(el).opacity === "1";
 			});
-			for (const tabName of ["Colors", "Background", "Layout"]) {
+			for (const tabName of ["配色", "背景", "布局"]) {
 				await page.getByRole("tab", { name: tabName, exact: true }).click();
 				const results = await new AxeBuilder({ page })
 					.include("#display-setting")

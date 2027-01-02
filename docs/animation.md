@@ -82,9 +82,15 @@ enterers.forEach((el, i) => revealIn(el, { delay: i * 50 }));
 - **触发**：`IntersectionObserver`（`rootMargin: 0px 0px -8% 0px`）观察，进入视口写入
   `data-entrance-state="entered"` 并设置 `--entrance-delay`；状态用 data 属性记录，
   避免 Svelte hydration 重写 class 丢失；
+- **等待态几何中性**：`[data-entrance]` 未入场时只设 `opacity: 0`，位移/旋转/
+  模糊/`clip-path` 全部写在关键帧 0% 并由 `animation-fill-mode: backwards` 在
+  `--entrance-delay` 期间维持。否则 `mask` 的 `clip-path: inset(0 0 100% 0)`
+  或大幅 `transform` 会让 IntersectionObserver 判定相交面积为 0，首屏标题
+  文字不触发入场、必须滚动一下才出现；运行时另在启动与动态节点插入后各补
+  一次 `flushScrollCheck()`；
 - **阶段式级联**：同批进入的元素按 DOM 顺序 70ms 递增（`STAGGER_MS`，最多 8 级），
   显式 delay 优先；
-- **变体幅度**（初始态）：`rise`（+5.5rem 下移、scale 0.88、rotateX 10°、blur 10px）、
+- **变体幅度**（关键帧 0%）：`rise`（+5.5rem 下移、scale 0.88、rotateX 10°、blur 10px）、
   `tilt`（rotateX 22°）、`zoom`（scale 0.62、blur 16px）、`pop`（scale 0.35、rotate -8°）、
   `left/right`（∓8rem 横移、rotate、scale 0.92；窄屏 ≤767px 自动改为 +4.5rem 竖向落位、
   ±5° 旋转、scale 0.85，避免整宽卡片横移把移动端布局视口撑宽）、`mask`（clip-path 自上而下揭开）、

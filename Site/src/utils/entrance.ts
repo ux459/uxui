@@ -157,6 +157,8 @@ function flushPendingRoots(): void {
 	for (const root of roots) {
 		if (root.isConnected) scanEntrance(root);
 	}
+	// 动态插入 / Swup 换页后，首屏新节点同样做一次位置补漏
+	window.requestAnimationFrame(flushScrollCheck);
 }
 
 function scheduleScan(root: Element): void {
@@ -234,6 +236,9 @@ export function bindEntrance(): void {
 		}
 		scanEntrance(document);
 		window.__uxuiEntranceReady = true;
+		// 首屏补一次位置检查：极端情况下（浏览器 IO 批处理延迟、元素在
+		// 观察器建立前已进入视口）也能立刻入场，无需用户先滚一下屏幕。
+		window.requestAnimationFrame(flushScrollCheck);
 
 		if (mutationObserver) return;
 		mutationObserver = new MutationObserver(handleMutations);

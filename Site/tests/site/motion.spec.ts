@@ -586,6 +586,40 @@ test.describe("entrance motion (data-entrance)", () => {
 		}
 	});
 
+	test("first-screen mask headers reveal without scrolling", async ({
+		page,
+	}) => {
+		// 回归：mask 初始态若带 clip-path: inset(0 0 100% 0)，IntersectionObserver
+		// 会因裁剪面积为 0 判定不相交，导致首屏标题文字消失、必须滚动才出现。
+		await page.goto("/moments/", { waitUntil: "domcontentloaded" });
+		await waitEntranceReady(page);
+		test.skip(
+			!(await page.evaluate(() =>
+				document.documentElement.classList.contains("motion-ready"),
+			)),
+			"运行时接管晚于兜底，动画未启用（安全降级）",
+		);
+
+		await page.waitForFunction(
+			() => {
+				const headers = [
+					...document.querySelectorAll<HTMLElement>(".page-header"),
+				];
+				return (
+					headers.length > 0 &&
+					headers.every(
+						(el) =>
+							el.getAttribute("data-entrance-state") === "entered" &&
+							getComputedStyle(el).opacity === "1" &&
+							getComputedStyle(el).clipPath === "none",
+					)
+				);
+			},
+			undefined,
+			{ timeout: 6000 },
+		);
+	});
+
 	test("jump-scroll reveals skipped content (no permanently hidden elements)", async ({
 		page,
 	}) => {
