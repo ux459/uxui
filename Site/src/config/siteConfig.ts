@@ -44,6 +44,27 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	wallpaperMode: {
 		defaultMode: "banner",
 	},
+	// 动态壁纸系统（沿用旧站壁纸视频）：横幅优先播放视频，
+	// 首页滚动越过横幅 / 其它页面显示固定全屏背景，卡片切换为半透明毛玻璃。
+	// 删除整个 wallpaper 字段即可回到纯静态图片横幅。
+	wallpaper: {
+		video: {
+			src: "/assets/banner/wallpaper-vertical.mp4",
+			poster: "/assets/banner/wallpaper-vertical-poster.webp",
+			position: "50% 30%",
+			fullscreenPosition: "50% 50%",
+		},
+		fullscreen: {
+			enable: true,
+			opacity: 0.8,
+			blur: 1,
+		},
+		glass: {
+			enable: true,
+			cardOpacity: 0.8,
+			blur: 8,
+		},
+	},
 	// 页面背景纹理系统配置（5 大精美预设 + 零开销 HCT 动态取色）
 	texture: {
 		enable: true, // 是否启用背景纹理系统

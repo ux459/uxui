@@ -29,6 +29,39 @@ export type BannerThemeSource = {
 
 export type BannerSourceValue = string[] | BannerThemeSource;
 
+/** 动态壁纸视频配置（同时用于横幅与全屏背景）。 */
+export type WallpaperVideoConfig = {
+	/** 视频地址：public 下的绝对路径或完整 URL。 */
+	src: string;
+	/** 首帧海报：视频加载前、减弱动效时显示。 */
+	poster?: string;
+	/** 横幅内的 object-position（默认 "50% 30%"）。 */
+	position?: string;
+	/** 全屏背景的 object-position（默认 "50% 50%"）。 */
+	fullscreenPosition?: string;
+};
+
+/** 动态壁纸系统：固定的全屏视频背景 + 卡片毛玻璃。 */
+export type WallpaperConfig = {
+	video?: WallpaperVideoConfig;
+	/** 全屏固定背景：滚动越过横幅后在首页显现，其它页面直接显现。 */
+	fullscreen?: {
+		enable?: boolean;
+		/** 背景不透明度 0-1（默认 0.8）。 */
+		opacity?: number;
+		/** 背景模糊半径 px（默认 1）。 */
+		blur?: number;
+	};
+	/** 壁纸可见时卡片的半透明 / 毛玻璃效果。 */
+	glass?: {
+		enable?: boolean;
+		/** 卡片背景不透明度 0-1（默认 0.8）。 */
+		cardOpacity?: number;
+		/** 卡片 backdrop-filter 模糊半径 px（默认 8）。 */
+		blur?: number;
+	};
+};
+
 export type BannerConfig = {
 	src: {
 		desktop: BannerSourceValue;
@@ -114,6 +147,8 @@ export type SiteConfig = {
 	wallpaperMode: {
 		defaultMode: WallpaperMode;
 	};
+	/** 动态壁纸系统（视频壁纸 + 全屏背景 + 毛玻璃卡片） */
+	wallpaper?: WallpaperConfig;
 	/** 页面背景纹理系统配置，支持布尔值直接开关或详细配置对象 */
 	texture?: boolean | TextureConfig;
 	banner: BannerConfig;

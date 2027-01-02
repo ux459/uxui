@@ -170,6 +170,8 @@ const initialDesktopImage = desktopLightResponsive[0];
 const initialMobileImage = mobileLightResponsive[0];
 const initialImage = initialDesktopImage ?? initialMobileImage;
 const initialMobileBanner = page === "home";
+const bannerVideo = siteConfig.wallpaper?.video;
+const hasBannerVideo = Boolean(bannerVideo);
 ---
 
 <section
@@ -180,7 +182,7 @@ const initialMobileBanner = page === "home";
 	data-context-motion="idle"
 	data-desktop-images={JSON.stringify(desktopImages)}
 	data-mobile-images={JSON.stringify(mobileImages)}
-	data-carousel-enabled={String(siteConfig.banner.carousel.enable)}
+	data-carousel-enabled={String(!hasBannerVideo && siteConfig.banner.carousel.enable)}
 	data-carousel-interval={String(Math.max(siteConfig.banner.carousel.interval, 3000))}
 	data-carousel-fade-duration={String(carouselFadeDuration)}
 	data-carousel-animation={carouselAnimation}
@@ -195,6 +197,24 @@ const initialMobileBanner = page === "home";
 	data-subtitle-typewriter-pause-time={String(Math.max(typewriter.pauseTime ?? 2000, 0))}
 >
 	<div class="banner-stage__media" aria-hidden="true">
+		{hasBannerVideo ? (
+			<video
+				class="banner-stage__video"
+				data-banner-video
+				muted
+				loop
+				playsinline
+				autoplay
+				preload="auto"
+				poster={bannerVideo?.poster}
+				aria-hidden="true"
+				tabindex="-1"
+				disablepictureinpicture
+				style={`object-position: ${bannerVideo?.position ?? "50% 30%"};`}
+			>
+				<source src={bannerVideo?.src} type="video/mp4" />
+			</video>
+		) : (
 		<picture>
 			{initialDesktopImage?.avifSrcset && (
 				<source media="(min-width: 1024px)" type="image/avif" srcset={initialDesktopImage.avifSrcset} sizes="100vw" />
@@ -227,6 +247,7 @@ const initialMobileBanner = page === "home";
 			/>
 		</picture>
 		<img class="banner-stage__image banner-stage__image--back" alt="" />
+		)}
 	</div>
 	{siteConfig.banner.dim.enable && (
 		<div class="banner-stage__scrim" style={`--banner-dim-opacity: ${dimOpacity}`}></div>
@@ -310,6 +331,26 @@ const initialMobileBanner = page === "home";
 	const layers = stage
 		? [...stage.querySelectorAll<HTMLImageElement>(".banner-stage__image")]
 		: [];
+	const bannerVideo = stage?.querySelector<HTMLVideoElement>("[data-banner-video]");
+	const hasBannerVideo = Boolean(bannerVideo);
+	let bannerInView = true;
+
+	function syncBannerVideoPlayback() {
+		if (!bannerVideo) return;
+		const shouldPlay =
+			stage?.hidden === false &&
+			bannerInView &&
+			!document.hidden &&
+			!prefersReducedMotion();
+		if (shouldPlay) {
+			const playing = bannerVideo.play();
+			if (playing && typeof playing.catch === "function") {
+				playing.catch(() => {});
+			}
+		} else {
+			bannerVideo.pause();
+		}
+	}
 	const subtitle = stage?.querySelector<HTMLParagraphElement>(
 		"[data-banner-home-copy] p",
 	);
@@ -919,7 +960,7 @@ const initialMobileBanner = page === "home";
 			mode: getStoredWallpaperMode(),
 			page,
 			viewport,
-			imageCount: images.length,
+			imageCount: hasBannerVideo ? 1 : images.length,
 			carouselEnabled: stage.dataset.carouselEnabled === "true",
 			reducedMotion: prefersReducedMotion(),
 		});
@@ -945,6 +986,14 @@ const initialMobileBanner = page === "home";
 		if (!state.visible || !state.assetGroup) {
 			stopRotation();
 			stopLayerMotions();
+			syncBannerVideoPlayback();
+			return;
+		}
+
+		if (hasBannerVideo) {
+			stopRotation();
+			stopLayerMotions();
+			syncBannerVideoPlayback();
 			return;
 		}
 
@@ -975,6 +1024,15 @@ const initialMobileBanner = page === "home";
 
 	if (stage) {
 		syncBanner();
+		if (bannerVideo && "IntersectionObserver" in window) {
+			new IntersectionObserver(
+				(entries) => {
+					bannerInView = Boolean(entries[0]?.isIntersecting);
+					syncBannerVideoPlayback();
+				},
+				{ threshold: 0.01 },
+			).observe(stage);
+		}
 		if (!window.__uxuiBannerBound) {
 			window.__uxuiBannerBound = true;
 			window.addEventListener(WALLPAPER_MODE_CHANGE_EVENT, () => syncBanner());
@@ -1031,15 +1089,21 @@ const initialMobileBanner = page === "home";
 			position: absolute
 			inset: 0
 
+		.banner-stage__video,
 		.banner-stage__image
 			position: absolute
 			inset: 0
 			width: 100%
 			height: 100%
 			object-fit: cover
-			opacity: 0
 			will-change: opacity, transform
 			transform-origin: center center
+
+		.banner-stage__video
+			opacity: 1
+
+		.banner-stage__image
+			opacity: 0
 
 		.banner-stage__image--fading
 			transition: opacity var(--banner-fade-duration, 1200ms) var(--m3e-easing-standard)

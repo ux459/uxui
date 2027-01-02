@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import Snackbar from "@components/atoms/overlay/Snackbar.svelte";
 import ConfigCarrier from "@components/system/ConfigCarrier.astro";
+import WallpaperBackdrop from "@components/organisms/WallpaperBackdrop.astro";
 import ImageFallback from "@components/system/ImageFallback.astro";
 import UmamiRuntime from "@components/system/UmamiRuntime.astro";
 import { resolveAsset } from "@utils/asset-utils";
@@ -121,8 +122,13 @@ const textureEnabled = textureOptions.enable;
 const textureStylesheetHref = await getShellStylesheetHref("textures");
 const umamiOptions = resolveUmamiOptions(umamiConfig);
 
-const hasDesktopBanner = hasBannerImages(siteConfig.banner.src.desktop);
-const hasMobileBanner = hasBannerImages(siteConfig.banner.src.mobile);
+const wallpaperVideo = siteConfig.wallpaper?.video;
+const hasWallpaperVideo = Boolean(wallpaperVideo);
+const hasDesktopBanner =
+	hasWallpaperVideo || hasBannerImages(siteConfig.banner.src.desktop);
+const hasMobileBanner =
+	hasWallpaperVideo || hasBannerImages(siteConfig.banner.src.mobile);
+const wallpaperGlassEnabled = siteConfig.wallpaper?.glass?.enable !== false;
 
 let pageTitle: string;
 if (title) {
@@ -290,6 +296,8 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		data-banner-top-app-bar="false"
 		data-banner-has-desktop={String(hasDesktopBanner)}
 		data-banner-has-mobile={String(hasMobileBanner)}
+		data-wallpaper-video={hasWallpaperVideo ? "true" : undefined}
+		data-wallpaper-glass={hasWallpaperVideo ? String(wallpaperGlassEnabled) : undefined}
 	>
 		<ImageFallback />
 		<ConfigCarrier></ConfigCarrier>
@@ -301,6 +309,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 				aria-hidden="true"
 			></div>
 		)}
+		<WallpaperBackdrop />
 		<Snackbar client:only="svelte"></Snackbar>
 		<slot />
 		<div id="page-height-extend" class="hidden h-[300vh]"></div>

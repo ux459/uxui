@@ -1,0 +1,240 @@
+---
+/**
+ * 动态壁纸系统（沿用旧站壁纸视频）：
+ * - 固定全屏视频背景：首页滚动越过横幅后淡入，其它页面直接显示；
+ * - 全屏背景只在页面背景模式为 "banner" 时生效，切到 "none" 自动隐藏；
+ * - 壁纸可见时把卡片背景切为半透明 + backdrop blur（毛玻璃）；
+ * - 视频在页面隐藏 / 减弱动态效果时暂停，只保留海报帧。
+ */
+import { siteConfig } from "@/config";
+import { url } from "@utils/url-utils";
+
+const wallpaper = siteConfig.wallpaper;
+const video = wallpaper?.video;
+const fullscreenEnabled = wallpaper?.fullscreen?.enable !== false;
+const glassEnabled = wallpaper?.glass?.enable !== false;
+const renderBackdrop = Boolean(video && fullscreenEnabled);
+
+const videoSrc = video ? url(video.src) : "";
+const videoPoster = video?.poster ? url(video.poster) : undefined;
+const fullscreenPosition = video?.fullscreenPosition ?? "50% 50%";
+const fullscreenOpacity = Math.min(
+	Math.max(wallpaper?.fullscreen?.opacity ?? 0.8, 0),
+	1,
+);
+const fullscreenBlur = Math.max(wallpaper?.fullscreen?.blur ?? 1, 0);
+const cardOpacity = Math.min(Math.max(wallpaper?.glass?.cardOpacity ?? 0.8, 0), 1);
+const glassBlur = Math.max(wallpaper?.glass?.blur ?? 8, 0);
+---
+
+{
+	renderBackdrop && (
+		<div
+			id="fullscreen-wallpaper"
+			class="wallpaper-backdrop"
+			data-fullscreen-wallpaper
+			aria-hidden="true"
+			style={`--wallpaper-object-position: ${fullscreenPosition};`}
+		>
+			<video
+				class="wallpaper-backdrop__video"
+				data-wallpaper-video
+				muted
+				loop
+				playsinline
+				preload="metadata"
+				poster={videoPoster}
+				tabindex="-1"
+				disablepictureinpicture
+			>
+				<source src={videoSrc} type="video/mp4" />
+			</video>
+		</div>
+	)
+}
+
+<script>
+	import { WALLPAPER_MODE_CHANGE_EVENT } from "@constants/constants";
+	import { prefersReducedMotion } from "@utils/motion";
+	import { getStoredWallpaperMode } from "@utils/setting-utils";
+
+	declare global {
+		interface Window {
+			__uxuiWallpaperBound?: boolean;
+		}
+	}
+
+	const backdrop = document.getElementById("fullscreen-wallpaper");
+	const video = backdrop?.querySelector<HTMLVideoElement>("[data-wallpaper-video]");
+	const body = document.body;
+
+	const normalizedBase = (import.meta.env.BASE_URL || "/")
+		.replace(/\/+$/, "");
+
+	function isHomePage(): boolean {
+		const path = window.location.pathname.replace(/\/+$/, "");
+		return path === normalizedBase || path === "";
+	}
+
+	function modeHasWallpaper(): boolean {
+		return getStoredWallpaperMode() === "banner";
+	}
+
+	function syncPlayback() {
+		if (!video) return;
+		const shouldPlay =
+			body.classList.contains("wallpaper-revealed") &&
+			!document.hidden &&
+			!prefersReducedMotion();
+		if (shouldPlay) {
+			const playing = video.play();
+			if (playing && typeof playing.catch === "function") {
+				playing.catch(() => {});
+			}
+		} else {
+			video.pause();
+		}
+	}
+
+	function showWallpaper() {
+		body.classList.add("wallpaper-revealed");
+		syncPlayback();
+	}
+
+	function hideWallpaper() {
+		body.classList.remove("wallpaper-revealed");
+		syncPlayback();
+	}
+
+	let observer: IntersectionObserver | null = null;
+
+	function evaluate() {
+		if (!backdrop) return;
+		if (!modeHasWallpaper()) {
+			hideWallpaper();
+			return;
+		}
+		// 非首页：全屏壁纸始终作为页面背景。
+		if (!isHomePage()) {
+			showWallpaper();
+			return;
+		}
+		const banner = document.getElementById("banner-wrapper");
+		if (!banner || !("IntersectionObserver" in window)) {
+			showWallpaper();
+			return;
+		}
+		observer?.disconnect();
+		observer = new IntersectionObserver(
+			(entries) => {
+				if (entries[0]?.isIntersecting) hideWallpaper();
+				else showWallpaper();
+			},
+			{ threshold: 0.01 },
+		);
+		observer.observe(banner);
+		// 首屏/刷新时如果横幅已经滚出视口，直接显示壁纸。
+		if (banner.getBoundingClientRect().bottom <= 0) showWallpaper();
+		else hideWallpaper();
+	}
+
+	if (backdrop && !window.__uxuiWallpaperBound) {
+		window.__uxuiWallpaperBound = true;
+		evaluate();
+		window.addEventListener(WALLPAPER_MODE_CHANGE_EVENT, evaluate);
+		window.addEventListener("resize", evaluate);
+		document.addEventListener("visibilitychange", syncPlayback);
+		window
+			.matchMedia("(prefers-reduced-motion: reduce)")
+			.addEventListener?.("change", () => {
+				syncPlayback();
+			});
+		document.addEventListener("swup:content:replace", () => {
+			window.requestAnimationFrame(evaluate);
+		});
+		document.addEventListener("swup:page:view", () => {
+			window.requestAnimationFrame(evaluate);
+		});
+	} else if (!backdrop) {
+		body.classList.remove("wallpaper-revealed");
+	}
+</script>
+
+<style is:global define:vars={{
+	"wallpaper-opacity": fullscreenOpacity,
+	"wallpaper-blur": `${fullscreenBlur}px`,
+	"wallpaper-card-opacity": cardOpacity,
+	"wallpaper-glass-blur": `${glassBlur}px`,
+	"wallpaper-glass-enabled": glassEnabled ? "1" : "0",
+}}>
+	.wallpaper-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: -10;
+		overflow: hidden;
+		pointer-events: none;
+		opacity: 0;
+		filter: blur(var(--wallpaper-blur, 1px));
+		transition: opacity 0.4s cubic-bezier(0.2, 0, 0, 1);
+		will-change: opacity;
+	}
+
+	.wallpaper-backdrop__video {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: var(--wallpaper-object-position, 50% 50%);
+	}
+
+	body.wallpaper-revealed .wallpaper-backdrop {
+		opacity: var(--wallpaper-opacity, 0.8);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wallpaper-backdrop {
+			transition: none;
+		}
+	}
+
+	/* 壁纸可见时：卡片背景半透明 + 毛玻璃，让固定壁纸透出来 */
+	html[data-wallpaper-mode="banner"] body[data-wallpaper-video="true"] {
+		--card-bg: color-mix(
+			in oklab,
+			var(--surface-container-lowest) calc(var(--wallpaper-card-opacity, 0.8) * 100%),
+			transparent
+		);
+		--float-panel-bg: color-mix(in oklab, var(--surface-container) 90%, transparent);
+	}
+
+	html.dark[data-wallpaper-mode="banner"] body[data-wallpaper-video="true"] {
+		--card-bg: color-mix(
+			in oklab,
+			var(--surface-container-high) calc(var(--wallpaper-card-opacity, 0.8) * 100%),
+			transparent
+		);
+	}
+
+	html[data-wallpaper-mode="banner"] body[data-wallpaper-video="true"]:not([data-wallpaper-glass="false"])
+		:where(
+			.m3-card,
+			.m3-blog-postcard,
+			.skill-card,
+			.friend-card,
+			.timeline-card,
+			.album-card,
+			.moment-card,
+			.compass-tile,
+			.last-updated-notice,
+			.category-bar,
+			.archive-list
+		) {
+		-webkit-backdrop-filter: blur(var(--wallpaper-glass-blur, 8px));
+		backdrop-filter: blur(var(--wallpaper-glass-blur, 8px));
+	}
+
+	/* 全屏壁纸已显示时，页面底层不再需要不透明底色 */
+	html[data-wallpaper-mode="banner"] body[data-wallpaper-video="true"].wallpaper-revealed {
+		background-color: transparent;
+	}
+</style>
