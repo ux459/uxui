@@ -250,7 +250,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 				document.documentElement.classList.add('motion-reduced');
 			}
 			// 入场动效：仅当未被减少动效拦截时启用初始隐藏态；
-			// 运行时若 2s 内未接管则自动回退显示，避免脚本异常时内容不可见。
+			// 运行时若 5s 内未接管则自动回退显示，避免脚本异常时内容不可见。
 			if (
 				!document.documentElement.classList.contains('motion-reduced') &&
 				!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -260,7 +260,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 					if (!window.__uxuiEntranceReady) {
 						document.documentElement.classList.remove('motion-ready');
 					}
-				}, 2000);
+				}, 5000);
 			}
 			const storedWallpaperMode = readPreference('wallpaper-mode');
 			const wallpaperMode = storedWallpaperMode === 'banner' || storedWallpaperMode === 'none'

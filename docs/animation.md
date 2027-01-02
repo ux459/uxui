@@ -94,8 +94,8 @@ enterers.forEach((el, i) => revealIn(el, { delay: i * 50 }));
 - **滚动驱动**：支持 `animation-timeline: scroll()` 的浏览器上，首页 Banner 媒体随滚动
   放大至 1.24（`m3e-banner-scroll-media`），Banner 文案上移缩小模糊淡出
   （`m3e-hero-copy-scroll`，0→88vh）；
-- **降级**：`html.motion-ready` 由 Layout 头部内联脚本在非 reduced 时添加（2s 内运行时
-  未接管自动移除，保证无 JS / 脚本异常时内容直接可见）；系统/站点 Reduce Motion 不加
+- **降级**：`html.motion-ready` 由 Layout 头部内联脚本在非 reduced 时添加（5s 内运行时
+  未接管自动移除；慢网络下运行时接管后仍会重新挂上 `motion-ready` 并正常播放入场，保证无 JS / 脚本异常时内容直接可见）；系统/站点 Reduce Motion 不加
   隐藏态并立即 `revealNow`；关键帧只动 opacity/transform/filter/clip-path，结束
   `backwards` 释放，不占用 hover transform；
 - **跳滚补漏**：快速滚动（键盘 End、拖滚动条）可能让中间元素从未与视口相交，滚动帧

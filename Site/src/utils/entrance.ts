@@ -226,6 +226,12 @@ export function bindEntrance(): void {
 	});
 
 	const start = () => {
+		// 兜底计时器可能先移除 motion-ready（模块加载超过兜底时长），
+		// 此时重新挂上，保证慢网络下拿到动画；减少动效时保持不挂载。
+		const root = document.documentElement;
+		if (!isReducedMotion() && !root.classList.contains("motion-ready")) {
+			root.classList.add("motion-ready");
+		}
 		scanEntrance(document);
 		window.__uxuiEntranceReady = true;
 
